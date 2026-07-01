@@ -46,11 +46,15 @@ Update an existing workspace in place:
 ```bash
 cd my-job-search
 npx llm-job-tracker
-# then in your LLM tool:
-# job-tracker:health
 ```
 
-The CLI updates managed files (`skills/`, `scripts/`, `templates/`, `migrations/`, shared `config/` files). It never overwrites your data: `candidate/`, `data/`, `strategy/search-profiles/`, and personal `config/` files are protected. After the CLI update, run `job-tracker:health` — it seeds any missing protected-zone files and applies pending in-file migrations (adding new sections to existing files) with your confirmation.
+Then invoke the skill in your LLM chat (Claude Code, Codex, etc.), not this terminal:
+
+```
+/job-tracker:health
+```
+
+The CLI updates managed files (`skills/`, `scripts/`, `templates/`, `migrations/`, shared `config/` files). It never overwrites your data: `candidate/`, `data/`, `strategy/search-profiles/`, and personal `config/` files are protected. After the CLI update, invoke `/job-tracker:health` in your LLM chat. It seeds missing protected-zone files and applies pending in-file migrations (new sections added to existing files) with your confirmation.
 
 The CLI defaults to the current directory. Without an explicit command, it initializes empty/non-workspace targets and updates existing job-tracker workspaces.
 
@@ -110,16 +114,16 @@ The workspace separates reusable workflows from candidate-specific data:
    node scripts/check-deps.js
    ```
 
-4. Run the interactive workspace readiness check in your LLM tool:
+4. Run the interactive workspace readiness check in your LLM chat (not the terminal):
 
    ```text
-   job-tracker:setup
+   /job-tracker:setup
    ```
 
-5. Start from current pipeline status:
+5. Start from current pipeline status, in your LLM chat:
 
    ```text
-   job-tracker:status
+   /job-tracker:status
    ```
 
 ## Local LLM Integrations
@@ -313,33 +317,33 @@ Use `job-tracker:action` commands to run skills:
 
 **Entry — start here**
 
-| Command | Runs |
-|---|---|
-| `job-tracker:status` | home base: pipeline state, top priorities, and what to do next |
+| Command                               | Runs                                                                                                           |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `job-tracker:status`                  | home base: pipeline state, top priorities, and what to do next                                                 |
 | `job-tracker:run [profile?] [target]` | autonomous pass: search, company prep, manual message drafts, CV, fit, PDF, tracker updates, and final summary |
 
 **Helpers**
 
-| Command | Runs |
-|---|---|
-| `job-tracker:setup` | first-step interactive readiness check before `job-tracker:run` |
-| `job-tracker:health` | workspace integrity lint and pending migrations |
-| `job-tracker:verify` | liveness re-check of tracked roles at source |
-| `job-tracker:find` | find new leads, verify them at source, add them to `Raw Pipeline` |
-| `job-tracker:import <url>` | import one posting URL: verify, auto-select best-fit profile, add to `Raw Pipeline` |
-| `job-tracker:profile [action]` | inspect, switch, validate, add, or remove job-search profiles |
+| Command                        | Runs                                                                                |
+| ------------------------------ | ----------------------------------------------------------------------------------- |
+| `job-tracker:setup`            | first-step interactive readiness check before `job-tracker:run`                     |
+| `job-tracker:health`           | workspace integrity lint and pending migrations                                     |
+| `job-tracker:verify`           | liveness re-check of tracked roles at source                                        |
+| `job-tracker:find`             | find new leads, verify them at source, add them to `Raw Pipeline`                   |
+| `job-tracker:import <url>`     | import one posting URL: verify, auto-select best-fit profile, add to `Raw Pipeline` |
+| `job-tracker:profile [action]` | inspect, switch, validate, add, or remove job-search profiles                       |
 
 **Per-company**
 
-| Command | Runs |
-|---|---|
-| `job-tracker:company Company` | research one company, ATS, active roles, contacts, tech stack, and prep notes |
-| `job-tracker:draft Company` | prepare and save manual recruiter, engineering-manager, founder, or referral message drafts |
-| `job-tracker:cv Company` | create or update a company-specific Markdown CV |
-| `job-tracker:fit resume.md job-url` | score a CV against a vacancy via subagent and suggest concrete edits |
-| `job-tracker:stories [Company]` | map or maintain factual STAR stories for interview preparation |
-| `job-tracker:pdf resume.md` | export a Markdown CV or cover letter to PDF using the configured generator |
-| `job-tracker:apply Company\|url` | scout, prepare, fill, and optionally submit an ATS application after explicit confirmation |
+| Command                             | Runs                                                                                        |
+| ----------------------------------- | ------------------------------------------------------------------------------------------- |
+| `job-tracker:company Company`       | research one company, ATS, active roles, contacts, tech stack, and prep notes               |
+| `job-tracker:draft Company`         | prepare and save manual recruiter, engineering-manager, founder, or referral message drafts |
+| `job-tracker:cv Company`            | create or update a company-specific Markdown CV                                             |
+| `job-tracker:fit resume.md job-url` | score a CV against a vacancy via subagent and suggest concrete edits                        |
+| `job-tracker:stories [Company]`     | map or maintain factual STAR stories for interview preparation                              |
+| `job-tracker:pdf resume.md`         | export a Markdown CV or cover letter to PDF using the configured generator                  |
+| `job-tracker:apply Company\|url`    | scout, prepare, fill, and optionally submit an ATS application after explicit confirmation  |
 
 Each skill reads `config/language.md` and replies in Ukrainian by default. CVs, cover letters, and manual message drafts are in English unless requested otherwise.
 

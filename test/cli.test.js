@@ -151,7 +151,7 @@ test('update dry-run does not write files', () => {
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /update skills/);
   assert.match(result.stdout, /preserve candidate/);
-  assert.match(result.stdout, /After update, run: job-tracker:health/);
+  assert.match(result.stdout, /After update, in your LLM chat, invoke: \/job-tracker:health/);
   assert.doesNotMatch(result.stdout, /job-tracker:setup/);
   assert.equal(readFileSync(join(target, 'skills', 'setup', 'SKILL.md'), 'utf8'), 'OLD MANAGED SKILL\n');
 });

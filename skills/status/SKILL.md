@@ -43,7 +43,7 @@ Do not generate ad hoc `for company in ...; do ...; done` shell loops for status
 
 ## Workflow
 
-1. Read the configured tracker. Then check for pending migrations: if `config/.installed-version` and `config/.migrated-version` both exist locally and `migrated-version` < `installed-version` by semver, emit one line — "pending local migrations — run `job-tracker:health`". If either file is missing, or versions are equal, or `migrated-version` > `installed-version`, skip silently. Do not read `$CLAUDE_PLUGIN_ROOT` or any remote source; only compare the two local workspace files.
+1. Read the configured tracker. Then check for pending migrations: if `config/.installed-version` and `config/.migrated-version` both exist locally and `migrated-version` < `installed-version` by semver, emit one line: "pending local migrations, invoke `/job-tracker:health`". If either file is missing, or versions are equal, or `migrated-version` > `installed-version`, skip silently. Do not read `$CLAUDE_PLUGIN_ROOT` or any remote source; only compare the two local workspace files.
 2. If `$ARGUMENTS` names a company or section, focus there. Otherwise review the whole pipeline.
 3. Inspect relevant `data/companies/[slug]/prep-notes.md`, `resume.md`, and PDFs when needed to determine readiness.
 4. Classify items against tracker state and resolved profile priorities:

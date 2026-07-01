@@ -295,16 +295,16 @@ try {
     writeFileSync(resolve(target, 'config', '.migrated-version'), pkgVersion);
     if (opts.install) runInstall(target, 'init');
     console.log(`\nLLM job tracker workspace initialized:\n${target}`);
-    console.log(`\nNext steps:\n  1. Review candidate/candidate.md and candidate/cv/cv-base.md.\n  2. Review config/settings.md and strategy/search-profiles/default.md.\n  3. In your LLM tool, run: job-tracker:setup\n`);
+    console.log(`\nNext steps:\n  1. Review candidate/candidate.md and candidate/cv/cv-base.md.\n  2. Review config/settings.md and strategy/search-profiles/default.md.\n  3. In your LLM chat (not this terminal), invoke: /job-tracker:setup\n`);
   } else {
     updateWorkspace(target, opts.dryRun);
     if (!opts.dryRun) writeFileSync(resolve(target, 'config', '.installed-version'), pkgVersion);
     if (opts.install && !opts.dryRun) runInstall(target, 'update');
     console.log(`\nLLM job tracker workspace ${opts.dryRun ? 'update plan checked' : 'updated'}:\n${target}`);
     if (!opts.dryRun) {
-      console.log(`\nNext steps:\n  1. In your LLM tool, run: job-tracker:health\n`);
+      console.log(`\nNext steps:\n  1. In your LLM chat (not this terminal), invoke: /job-tracker:health\n`);
     } else {
-      console.log(`\nNext steps:\n  1. Re-run without --dry-run to apply this update.\n  2. After update, run: job-tracker:health\n`);
+      console.log(`\nNext steps:\n  1. Re-run without --dry-run to apply this update.\n  2. After update, in your LLM chat, invoke: /job-tracker:health\n`);
     }
   }
 } catch (err) {

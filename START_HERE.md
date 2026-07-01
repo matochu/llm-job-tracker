@@ -12,10 +12,10 @@ This is a sanitized starter workspace for a new candidate.
 node scripts/check-deps.js
 ```
 
-Then in the LLM tool run:
+Then, in your LLM chat (not the terminal), invoke the skill:
 
 ```text
-job-tracker:setup
+/job-tracker:setup
 ```
 
-Once configured, `job-tracker:status` is your home base — run it when unsure what to do next, or use `job-tracker:run` to start an autonomous pass.
+Once configured, `/job-tracker:status` is your home base for deciding what to do next. Use `/job-tracker:run` to start an autonomous pass.

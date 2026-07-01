@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This project follows semantic versioning.
 
+## Unreleased
+
+### Fixed
+
+- CLI `init`/`update` "Next steps" output, `README.md`, `START_HERE.md`, and `job-tracker:status` now print `/job-tracker:setup`, `/job-tracker:health`, and `/job-tracker:status` in the slash-command form, matching the convention used everywhere else. `README.md` and `START_HERE.md` no longer bury the chat-only invocation as a shell comment inside a `bash` code block. Each is now its own step, labeled "in your LLM chat, not the terminal."
+
 ## 0.4.5 - 2026-07-01
 
 ### Added
