@@ -9,6 +9,8 @@ This project follows semantic versioning.
 ### Fixed
 
 - CLI `init`/`update` "Next steps" output, `README.md`, `START_HERE.md`, and `job-tracker:status` now print `/job-tracker:setup`, `/job-tracker:health`, and `/job-tracker:status` in the slash-command form, matching the convention used everywhere else. `README.md` and `START_HERE.md` no longer bury the chat-only invocation as a shell comment inside a `bash` code block. Each is now its own step, labeled "in your LLM chat, not the terminal."
+- `job-tracker:company` no longer relies only on a target company's LinkedIn "People you may know" widget for referral discovery. That widget structurally excludes 1st-degree connections (LinkedIn only surfaces 2nd/3rd-degree suggestions there), so an existing connection at the company could be missed no matter how many times the page was reloaded. The workflow now also runs an explicit LinkedIn People Search filtered to `Connections: 1st` with the company name.
+- `strategy/sources.md` clarifies that `data/network/connections.csv` and legacy `docs/*referrals*.md` files are point-in-time snapshots, not a live sync — a "no match" there doesn't rule out a 1st-degree contact who joined or changed company after the snapshot date.
 
 ## 0.4.5 - 2026-07-01
 

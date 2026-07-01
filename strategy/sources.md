@@ -444,7 +444,7 @@ Network sources are local files that map people to companies. They are used by `
 
 All available sources are always read — no fallback gating. Sources that exist are merged; sources that don't exist are silently skipped.
 
-- **`data/network/connections.csv`** — LinkedIn first-degree export. Fields: `First Name,Last Name,URL,Email Address,Company,Position,Connected On`. Export from: LinkedIn → Settings → Data Privacy → Get a copy of your data → Connections.
+- **`data/network/connections.csv`** — LinkedIn first-degree export. Fields: `First Name,Last Name,URL,Email Address,Company,Position,Connected On`. Export from: LinkedIn → Settings → Data Privacy → Get a copy of your data → Connections. This is a point-in-time snapshot, not a live sync — re-export periodically. A connection who joined LinkedIn or changed company after the export date won't appear until the next export.
 - **`data/network/*.md`** — Curated referral/contact notes. Recommended format (freeform text also accepted, parsed best-effort):
   ```md
   | Name | Company | Role | LinkedIn | Email | Notes |
@@ -489,6 +489,8 @@ During the People/Referrals research step, before opening LinkedIn browser MCP:
 4. Write/update `## People / Referrals` during the normal prep-notes update step — not before research is complete.
 
 Local network contacts are marked with their source file in the `Mutual connections` or `Notes` column so the user can see where they came from.
+
+Local sources are a starting point, not the final answer: `connections.csv` and legacy `docs/*referrals*.md` snapshots only reflect connections and companies known as of their export/edit date. A "no match" from local sources does not mean no 1st-degree contact exists — it means none was known yet. The live LinkedIn browser step (see `job-tracker:company` `## Workflow` step 4b) is what catches contacts who joined or changed company after the snapshot.
 
 ### Privacy
 
