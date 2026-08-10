@@ -45,7 +45,7 @@ For deterministic derivation, run `node scripts/ats-probe.js derive-source <url>
 
 ## Profile Auto-Selection
 
-No slug is passed. Import picks the best-fit profile among all configured profiles using a coarse signal match (not the full `/60` rubric; that is `job-tracker:fit` later):
+No slug is passed. Import picks the best-fit profile among all configured profiles using a coarse signal match; `job-tracker:fit` performs the full Fit review later:
 
 1. Normalize the role: title, level, domain, work mode, location.
 2. For each profile in `Available Profiles`, score fit-signal overlap against its **Target Role Families**, **Strong/Medium Fit Signals**, and **Reject / Low ROI** rules.

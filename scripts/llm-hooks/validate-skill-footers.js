@@ -18,10 +18,11 @@ const expectedSkillNames = new Map(Object.entries({
   'health': 'job-tracker:health',
   'stories': 'job-tracker:stories',
   'apply': 'job-tracker:apply',
-  'cv': 'job-tracker:cv',
+  'tailor': 'job-tracker:tailor',
   'fit': 'job-tracker:fit',
   'pdf': 'job-tracker:pdf',
   'import': 'job-tracker:import',
+  'match': 'job-tracker:match',
 }));
 
 function main() {

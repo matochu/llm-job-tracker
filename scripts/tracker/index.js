@@ -3,9 +3,9 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { isMainModule } from '../lib/is-main.js';
 import { setSchemaRootFromTracker } from './schema.js';
-import { addLead, bumpDate, listRows, moveRow, setStatus, validateTracker } from './ops.js';
+import { addLead, bumpDate, listRows, moveRow, setField, setStatus, validateTracker } from './ops.js';
 
-export { addLead, bumpDate, listRows, moveRow, setSchemaRootFromTracker, setStatus, validateTracker };
+export { addLead, bumpDate, listRows, moveRow, setField, setSchemaRootFromTracker, setStatus, validateTracker };
 
 function usage() {
   console.log(`Usage:
@@ -14,6 +14,7 @@ function usage() {
   node scripts/tracker.js add-lead --company ... --profile ... --role ... --url ... [--source ...] --date YYYY-MM-DD
   node scripts/tracker.js move --company ... --role ... --from raw --to archive --date YYYY-MM-DD --reason ...
   node scripts/tracker.js set-status --company ... --role ... --status ... --date YYYY-MM-DD
+  node scripts/tracker.js set-field --company ... --role ... --field Fit|Priority|Notes|Next --value ... [--date YYYY-MM-DD]
   node scripts/tracker.js bump-date --company ... --role ... --field Added|Checked|Updated --date YYYY-MM-DD
 
 Options:
@@ -78,7 +79,7 @@ export function main() {
     return;
   }
 
-  const commands = { 'add-lead': addLead, move: moveRow, 'set-status': setStatus, 'bump-date': bumpDate };
+  const commands = { 'add-lead': addLead, move: moveRow, 'set-status': setStatus, 'set-field': setField, 'bump-date': bumpDate };
   const fn = commands[opts.command];
   if (!fn) throw new Error(`Unknown command: ${opts.command}`);
   const next = fn(markdown, opts);

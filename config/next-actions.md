@@ -15,11 +15,11 @@ If `job-tracker:run` pauses while unfinished and the latest Session Report says 
 ```md
 Active profile: ai
 
-Next actions:
-- [n] Continue Run (Recommended) — resume `/job-tracker:run` from the latest Session Report and execute the next internal step
+Next actions (reply with a letter, e.g. `n`):
+`n`. Continue Run (Recommended) — resume `/job-tracker:run` from the latest Session Report and execute the next internal step
 ```
 
-Do not list child skills such as `job-tracker:company`, `job-tracker:draft`, `job-tracker:cv`, `job-tracker:fit`, `job-tracker:stories`, or `job-tracker:pdf` in that resumable pause footer. The user chose the run plan; the child step belongs in `Run plan`, `Resume point`, or `Next internal step`.
+Do not list child skills such as `job-tracker:company`, `job-tracker:draft`, `job-tracker:tailor`, `job-tracker:fit`, `job-tracker:match`, `job-tracker:stories`, or `job-tracker:pdf` in that resumable pause footer. The user chose the run plan; the child step belongs in `Run plan`, `Resume point`, or `Next internal step`.
 
 Reviewer outputs inside `job-tracker:run` should make continuation explicit without using user-facing `Next actions`:
 
@@ -43,7 +43,7 @@ Do not assign shortcut letters to `Manual user actions`. They are reminders/chec
 When a skill run ends and hands control back to the user (i.e. not an internal `job-tracker:run` child-skill step, see `## Core Rule` above), present the `Next actions` list as follows:
 
 - Print `Active profile: <slug>` and any `Manual user actions` section as plain text first — those are not selectable and must not become `AskUserQuestion` options.
-- Always print the same footer as plain Markdown too: `Next actions:` followed by one `- [letter] Label — command` line per action, using the shortcut letters from `## Shortcut Generation`. This is the baseline output every runtime (Claude Code, Codex, or any other host) can render and that a user can reply to by typing a letter or free text — see `## Action Handling`.
+- Always print the same footer as plain Markdown too: a `Next actions (reply with a letter, e.g. \`r\`, or combine several e.g. \`r+d\`):` header, followed by one line per action with the shortcut letter as its own code span, a period, then the label and command — for example `` `r`. Company Research — `/job-tracker:company Acme` `` (no brackets, no leading dash — see `## Footer Format`). The backticks make the exact reply token stand out visually in any Markdown renderer. Letters come from `## Shortcut Generation`. This is the baseline output every runtime (Claude Code, Codex, or any other host) can render and that a user can reply to by typing a letter or free text — see `## Action Handling`.
 - If the `AskUserQuestion` tool is available in the current session, also call it in the same turn: one question (`header` such as `"Next actions"`), listing the same actions as options in the same priority order. Each option `label` is the short action name (e.g. `"Company Research"`); `description` is the underlying `job-tracker:action` command and what it changes. Put the `Recommended` action first and note it in the option's `description`.
 - If `AskUserQuestion` is not available (not listed among the current session's tools) or the call fails for any reason, rely on the plain-text footer alone — do not fail the skill run or retry the tool call.
 - Do not call `AskUserQuestion` when `Next actions: No immediate next action` — there is nothing to choose.
@@ -55,8 +55,9 @@ A user reply can arrive as an `AskUserQuestion` selection, a typed shortcut lett
 
 - **Freshness**: a shortcut/action is valid only for the reply that immediately follows it. If anything else was printed after that footer (a new footer, a new skill's output), the old shortcut is stale — do not search backward through earlier footers to reinterpret it. Treat a reply that no longer matches any current footer as a new request instead.
 - **Source of truth under ambiguity**: if the conversation contains a recent `AskUserQuestion` tool result, prefer it over prose footers as the record of what was offered and chosen — a structured tool result survives context handling more reliably than plain Markdown text.
-- **Confirm before acting on free text**: when the action is recognized from typed/free text rather than a direct `AskUserQuestion` selection, state the matched action in one short line before running it (e.g. "Розумію: [r] Company Research для Acme — запускаю"), so the user can correct a misread before anything runs or mutates state.
+- **Confirm before acting on free text**: when the action is recognized from typed/free text rather than a direct `AskUserQuestion` selection, state the matched action in one short line before running it (e.g. "Розумію: r. Company Research для Acme — запускаю"), so the user can correct a misread before anything runs or mutates state.
 - **Ambiguous or no match**: when the reply doesn't clearly match any action in the current footer and isn't obviously a new unrelated request, don't guess — re-show the same short list of options and ask which one, rather than picking silently.
+- **Multiple shortcuts in one reply**: treat `c+f`, `c f`, `c, f`, or `cf` as "run both actions", in the order the letters appear (matching the footer's own top-to-bottom order if the reply order is ambiguous), not as an unmatched/ambiguous reply.
 
 ## Selection Rules
 
@@ -74,7 +75,8 @@ A user reply can arrive as an `AskUserQuestion` selection, a typed shortcut lett
 - Do not run the next action until the user chooses it.
 - If the next action is obvious, mark it as `Recommended`.
 - If no action is useful, output `Next actions: No immediate next action`.
-- When several companies need the same `job-tracker:action`, group them into one action instead of listing repeated single-company actions. Example: `[c] CV ExampleCo, ExampleCo, ExampleCo — run job-tracker:cv for each listed company`.
+- When several companies need the same `job-tracker:action`, group them into one action instead of listing repeated single-company actions. Example: `` `c`. CV ExampleCo, ExampleCo, ExampleCo — run job-tracker:tailor for each listed company ``.
+- List items use a code-span letter, a period, then the label and command (e.g. `` `c`. CV — command ``) — no brackets, no leading dash, see `## Footer Format`. The reply-format hint lives in the `Next actions (...)` header line itself, not as a separate trailing line.
 
 ## Shortcut Hints
 
@@ -90,9 +92,10 @@ These are preferred hints, not a fixed menu. The agent may create other shortcut
 | `u` | profile | Run `job-tracker:profile status` or `job-tracker:profile use [slug]` |
 | `r` | company | Run `job-tracker:company [company]` |
 | `d` | draft | Prepare and save manual message drafts with `job-tracker:draft [company]` |
-| `c` | cv | Run `job-tracker:cv [company]` |
+| `c` | tailor | Run `job-tracker:tailor [company]` |
+| `e` | match | Propose, apply, or check evidence-based CV improvements with `job-tracker:match` |
 | `p` | pdf | Run `job-tracker:pdf [resume.md]` |
-| `f` | fit | Run `job-tracker:fit [resume.md] [job]` |
+| `f` | fit | Run `job-tracker:fit [company-or-vacancy]` and persist Fit |
 | `y` | stories | Run `job-tracker:stories [company-or-topic]` |
 | `a` | apply | Run `job-tracker:apply [company-or-url]` |
 | `l` | checklist | Prepare a manual application checklist |
@@ -121,7 +124,7 @@ When building the footer:
    - `o` for defer
    - `x` for archive/skip
    - `q` for questions
-4. Resolve conflicts locally. Example: if both `CV` and `Clarify` appear, use `[c] CV` and `[q] Questions` or `[l] Clarify`.
+4. Resolve conflicts locally. Example: if both `CV` and `Clarify` appear, use `` `c`. CV `` and `` `q`. Questions `` or `` `l`. Clarify ``.
 5. Never reserve a shortcut for an action that is not shown.
 
 ## Footer Format
@@ -132,10 +135,10 @@ Manual user actions:
 
 Active profile: frontend
 
-Next actions:
-- [r] Company Research (Recommended) — `/job-tracker:company Acme`
-- [d] Draft Messages — prepare and save drafts with `/job-tracker:draft Acme`
-- [o] Defer — move Acme to Monitoring
+Next actions (reply with a letter, e.g. `r`, or combine several e.g. `r+d`):
+`r`. Company Research (Recommended) — `/job-tracker:company Acme`
+`d`. Draft Messages — prepare and save drafts with `/job-tracker:draft Acme`
+`o`. Defer — move Acme to Monitoring
 ```
 
 ## Per-Skill Menus
@@ -209,26 +212,32 @@ Do not offer to send messages. `job-tracker:draft` prepares and saves manual mes
 
 If manual drafts are already prepared, list the user's send/write step under `Manual user actions`, not `Next actions`.
 
-### job-tracker:cv
+### job-tracker:tailor
 
 Use:
 
-- Review fit against the vacancy.
-- Export PDF.
-- Prepare manual message drafts after CV is ready.
-- Prepare application checklist if CV is ready and no fit review is needed.
-- Prepare ATS application with `job-tracker:apply` when the CV/PDF are ready.
+- Create or update the company-specific CV from the vacancy, profile, prep notes, and approved match changes.
+- Run `job-tracker:match check` after tailoring. `job-tracker:fit` should already have recorded the vacancy Fit before CV work; run it first when no Fit result exists.
+- Export PDF when the tailored CV passes the checks.
+
+### job-tracker:match
+
+Use:
+
+- `propose` to rank vacancy requirements by Core, Supporting, Baseline, or Noise and write a signal-first match review.
+- `apply` to apply only approved match changes.
+- `promote` to review explicitly confirmed reusable claims and propose related candidate-source updates before writing global evidence.
+- `check` to audit ATS extraction, signal coverage, and unsupported claims.
+
+Do not mirror every vacancy sentence in the CV. Baseline details are usually compressed or omitted unless central to the role.
 
 ### job-tracker:fit
 
 Use:
 
-- Update CV with recommended edits via `job-tracker:cv`.
-- Map interview stories with `job-tracker:stories` when the fit review exposes important interview gaps or role-specific behavioral themes.
-- Export PDF if score is strong and Markdown is ready.
+- Record the numeric Fit and priority in the matching tracker row.
+- Run `job-tracker:match propose` when the vacancy Fit justifies CV alignment work.
 - Prepare manual message drafts if referral/contact path should happen before applying.
-- Prepare application checklist if score is strong and PDF is ready.
-- Prepare ATS application with `job-tracker:apply` when score is strong and required files are ready.
 - Ask questions for unresolved vacancy risks.
 
 ### job-tracker:pdf
@@ -294,8 +303,8 @@ Do not suggest sending LinkedIn messages, emails, or connection requests through
 
 Use:
 
-- For `paused-resumable`, show only `[n] Continue Run (Recommended)`.
-- Include the compact run plan and resume point before the `[n]` action, so the user sees where the run stopped.
+- For `paused-resumable`, show only `` `n`. Continue Run (Recommended) ``.
+- Include the compact run plan and resume point before the `` `n`. `` action, so the user sees where the run stopped.
 - Clarify unresolved decisions listed in the run summary only when the run is `blocked` or `done`.
 - Continue with the highest-priority blocked or skipped company after the user chooses only when the run is `blocked` or `done`.
 - Put user-side writing/sending from saved message drafts under `Manual user actions`, without shortcuts.

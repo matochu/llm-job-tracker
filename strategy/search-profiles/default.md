@@ -26,9 +26,9 @@ Describe the target role family and candidate positioning.
 
 ## Baseline Priority Rules
 
-- **P1:**
-- **P2:**
-- **P3:**
+- **P1:** active role, Hard Gate PASS, Fit ≥80.
+- **P2:** active role with Fit 65–79, or a required clarification before applying.
+- **P3:** Fit <65 or DISQUALIFIED.
 
 ## Application Strategy
 
@@ -48,11 +48,11 @@ Describe the target role family and candidate positioning.
 
 ## Fit Score Bands
 
-Adjust thresholds to match your search strategy. These are conservative defaults.
+Use these shared Fit bands for every search profile.
 
-- **Strong apply (≥45/60):** apply immediately, no tailoring needed.
-- **Apply with tailoring (35–44/60):** worth applying; address top gaps in CV before sending.
-- **Low ROI (<35/60):** skip unless strong referral or very low competition.
+- **Strong apply (≥80/100):** strong candidate-vacancy fit.
+- **Apply (65–79/100):** viable candidate-vacancy fit.
+- **Low ROI (<65/100):** weak candidate-vacancy fit; usually skip.
 
 ## Tracker Tag
 

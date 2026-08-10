@@ -36,9 +36,11 @@ Follow `config/profile-resolution.md`.
    b. **Browser-required contact scan:** use `config/source-registry.md` `## Browser-Required Sources` and each source's `Required access` policy. For LinkedIn contact research, open LinkedIn through the configured browser MCP access path to supplement local contacts, verify current roles, and find mutual connections. If authentication is required, open the source in browser MCP and wait for the user to log in manually. Do not use API calls, WebFetch, curl, Chrome DevTools-only checks, or plain web search as a fallback for browser-required contacts.
       - Do not rely only on the company page's "People you may know" / "People also viewed" widget for 1st-degree contacts. That widget structurally excludes people you are already connected to — it only surfaces 2nd/3rd-degree suggestions, no matter how many times it's reloaded.
       - Run a separate LinkedIn People Search filtered to `Connections: 1st` with the company name in keywords/current-company filter. This is the only reliable way to surface existing 1st-degree connections at the target company.
-   c. Prioritize employees with mutual connections and people matching the configured referral strategy.
-   d. Do not send connection requests during research.
-   e. Write/update `## People / Referrals` during step 7 (prep notes update) — not before research is complete. Mark locally-sourced contacts in the `Mutual connections` or `Notes` column with their source file (e.g. `local: connections.csv`).
+      - For every LinkedIn contact considered for priority or a draft, open the person's direct profile before recording them. Verify identity, current company, current role, and any visible location, degree, and mutuals. Save a normalized direct URL as `https://www.linkedin.com/in/.../`.
+      - Never put a search-result URL, company/People page, post URL, `/pub/dir/` URL, or guessed profile URL in the `LinkedIn` column. If the direct profile cannot be verified, do not record that person as a contact; it cannot be a primary referral contact or draft recipient.
+   c. Record only verified contacts, with Name, Current role, Company, Location, direct LinkedIn profile, Degree / mutuals, Source + verified date, and Priority. Unknown visible fields may be `—`.
+   d. Prioritize verified contacts with mutual connections and people matching the configured referral strategy. Do not send connection requests during research.
+   e. Write/update `## People / Referrals` during step 7 (prep notes update) — not before research is complete. Mark locally-sourced contacts in `Source + verified` (e.g. `local: connections.csv — 2026-08-08`).
 5. Build company summary:
    - product, industry, scale, stage/funding, business model, HQ/remote policy
    - Glassdoor or reputation signal if available
@@ -49,8 +51,9 @@ Follow `config/profile-resolution.md`.
    - `job-tracker:draft` must only prepare drafts and update `### Manual Message Drafts`.
    - Do not send messages, connection requests, emails, LinkedIn messages, or applications.
    - If the current tool cannot run another skill in the same turn, make `job-tracker:draft [company]` the first recommended next action.
+10. Before finishing, confirm every recorded contact has a direct profile URL verified during this run. Do not create or retain a draft naming an unverified person.
 
-If this skill is called by `job-tracker:run`, its output is an internal company-prep result for the orchestrator. Do not use a user-facing `Next actions` footer for runnable `job-tracker:run` work. Report `Run progress` and the exact `Next internal step:` instead, such as `job-tracker:draft [company]`, `job-tracker:cv [company]`, or a tracker update.
+If this skill is called by `job-tracker:run`, its output is an internal company-prep result for the orchestrator. Do not use a user-facing `Next actions` footer for runnable `job-tracker:run` work. Report `Run progress` and the exact `Next internal step:` instead, such as `job-tracker:draft [company]`, `job-tracker:tailor [company]`, or a tracker update.
 
 ## Enforcement
 
@@ -101,8 +104,8 @@ Use this structure unless an existing file already has a compatible format:
 
 ## People / Referrals
 
-| Name | Role | Location | LinkedIn | Mutual connections | Priority |
-|---|---|---|---|---|---|
+| Name | Current role | Company | Location | LinkedIn | Degree / mutuals | Source + verified | Priority |
+|---|---|---|---|---|---|---|---|
 
 ## Outreach Strategy
 

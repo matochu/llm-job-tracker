@@ -131,11 +131,11 @@ Section meaning:
 
 - Create the report at run start with `Status: running` and fill Goal and Plan.
 - Update the report after each child skill and tracker update (`job-tracker:find`,
-  `job-tracker:verify`, `job-tracker:company`, `job-tracker:draft`, `job-tracker:cv`, `job-tracker:fit`, `job-tracker:stories`,
+  `job-tracker:verify`, `job-tracker:company`, `job-tracker:draft`, `job-tracker:tailor`, `job-tracker:fit`, `job-tracker:match`, `job-tracker:stories`,
   `job-tracker:pdf`, tracker moves/metadata edits), refreshing `Updated`, Plan,
   Progress, Tracker Updates, Files Changed, Artifacts, and Resume Point.
 - Keep `Plan`, `Progress`, and `Resume Point` consistent. If Progress says
-  `job-tracker:cv ExampleCo` is done, Resume Point cannot still say the last completed
+  `job-tracker:tailor ExampleCo` is done, Resume Point cannot still say the last completed
   step was `job-tracker:draft ExampleCo`.
 - Record decisions and blockers when they happen, not only at the end.
 - On final summary, set `Status: done` (or `blocked`/`abandoned`) and fill

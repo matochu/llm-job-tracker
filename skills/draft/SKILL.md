@@ -28,16 +28,20 @@ Follow `config/profile-resolution.md`.
 1. Resolve the company slug/name.
 2. Read `data/companies/[slug]/prep-notes.md`.
 3. Identify the target role, strongest contacts, mutual connections, application strategy, and resolved profile positioning angle. Where available, reuse standing phrasing from `candidate/application-answers.md` (filtered by resolved profile: `Profile == resolved` or `all`, specific wins) for elements like short bio or positioning statement. Company-specific content ("why this company", role-specific framing) is always generated fresh.
-4. Draft message variants for relevant recipient types:
+3a. Check `prep-notes.md`, `candidate/` files, and the current conversation for a confirmed personal-motivation fact (real product use, specific known company detail, genuine stated interest). Use it as the message opener only when confirmed this way. If none is found, skip the motivation opener and open from the ask instead — do not invent one.
+4. For every variant, record a short non-message `Opener basis` note: the confirmed fact and source, or `none — opened from the ask`. This is an audit aid, not text to send.
+5. Route the ask by relationship strength: recruiter and cold hiring-manager/VP messages ask only for process direction; employee contacts ask for team context first; a confirmed warm referrer may receive one soft direct referral ask. Use a VP only when they are tied to the role/team or are a warm contact.
+6. Select only a contact with a verified direct LinkedIn profile for a new LinkedIn draft. If no such contact exists, do not create a recipient-specific draft; state that no verified LinkedIn contact is available.
+7. Draft message variants for relevant recipient types:
    - recruiter / talent acquisition
    - engineering manager / tech lead
    - employee referral / 2nd-degree contact
    - founder / leadership, when appropriate
-5. Use the configured document language and outreach tone.
-6. Add or update the configured manual-message-drafts section in prep notes. Prefer `### Manual Message Drafts` for new files; preserve an existing localized heading if the file already uses one.
-7. Treat the prep-notes update as the primary deliverable. Do not only print messages in chat when a prep-notes file exists.
-8. Do not send messages, click send buttons, submit applications, or create connection requests.
-9. Do not mark outreach as sent unless the user explicitly says they sent it outside the tool and asks to update status.
+8. Use the configured document language and outreach tone.
+9. Add or update the configured manual-message-drafts section in prep notes. Prefer `### Manual Message Drafts` for new files; preserve an existing localized heading if the file already uses one.
+10. Treat the prep-notes update as the primary deliverable. Do not only print messages in chat when a prep-notes file exists.
+11. Do not send messages, click send buttons, submit applications, or create connection requests.
+12. Do not mark outreach as sent unless the user explicitly says they sent it outside the tool and asks to update status.
 
 ## Enforcement
 
@@ -55,7 +59,7 @@ Example inside `job-tracker:run`:
 Run progress:
 - `/job-tracker:draft ExampleCo` done; manual message drafts prepared, not sent.
 
-Next internal step: `/job-tracker:cv ExampleCo`
+Next internal step: `/job-tracker:tailor ExampleCo`
 
 Active profile: ai
 ```

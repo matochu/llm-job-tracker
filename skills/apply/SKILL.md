@@ -69,7 +69,7 @@ Do not submit LinkedIn connection requests, LinkedIn messages, emails, or referr
    - direct application URL
    - current browser tab if the user explicitly asks to use it
 2. Verify prerequisites:
-   - tailored CV exists or queue `job-tracker:cv`
+   - tailored CV exists or queue `job-tracker:tailor`
    - PDF exists or queue `job-tracker:pdf`
    - fit review exists or recommend `job-tracker:fit` when needed
 3. Open the application form with browser MCP.

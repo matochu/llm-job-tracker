@@ -43,6 +43,8 @@ For compact tables that do not include both `Role` and URL-like columns, updates
 
 `scripts/tracker.js` treats these names as canonical aliases. Agents should use the canonical names in commands; table headers may use any configured label.
 
+Use `set-field` for narrow review metadata updates when the target table has the configured column. Fit writes the numeric `Fit /100` value, priority, and checked date. Detailed Match evidence stays in `data/companies/[slug]/match.md`; it is not duplicated in the tracker dashboard.
+
 ### Section Aliases
 
 | Canonical | Labels |

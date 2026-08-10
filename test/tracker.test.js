@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { addLead, bumpDate, listRows, moveRow, setSchemaRootFromTracker, setStatus, validateTracker } from '../scripts/tracker.js';
+import { addLead, bumpDate, listRows, moveRow, setField, setSchemaRootFromTracker, setStatus, validateTracker } from '../scripts/tracker.js';
 import { clearRegistryCache } from '../scripts/lib/source-registry.js';
 import { makeFixtureDir } from './helpers/fixtures.js';
 
@@ -242,6 +242,32 @@ test('setStatus treats emoji status as opaque text', () => {
   const row = listRows(next, 'active')[0];
   assert.equal(row.Status, '🟡 unclear — cookie wall');
   assert.equal(row.Updated, '2026-06-29');
+});
+
+test('setField persists Fit metadata without changing lifecycle status', () => {
+  const tracker = fixture().replace(
+    '| Company | Profile | Role | URL | Updated | Status | Source |',
+    '| Company | Profile | Role | URL | Fit | Pri | Updated | Status | Source |',
+  ).replace(
+    '|---|---|---|---|---|---|---|---|---|',
+    '|---|---|---|---|---|---|---|---|---|',
+  ).replace(
+    '| Beta | frontend | Frontend Engineer | https://jobs.lever.co/beta/1 | 2026-06-01 | 🟢 active | lever |',
+    '| Beta | frontend | Frontend Engineer | https://jobs.lever.co/beta/1 | 45/100 | P2 | 2026-06-01 | 🟢 active | lever |',
+  );
+
+  const next = setField(tracker, {
+    company: 'Beta',
+    role: 'Frontend Engineer',
+    section: 'active',
+    field: 'Fit',
+    value: '78/100',
+    date: '2026-08-07',
+  });
+  const row = listRows(next, 'active')[0];
+  assert.equal(row.Fit, '78/100');
+  assert.equal(row.Updated, '2026-08-07');
+  assert.equal(row.Status, '🟢 active');
 });
 
 test('bumpDate updates the requested date field only', () => {

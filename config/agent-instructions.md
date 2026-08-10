@@ -45,6 +45,8 @@ Search-specific targets, fit signals, reject rules, priority rules, application 
 - `style/cv-style.md` — CV house style and review rules.
 - `candidate/stories.md` — factual STAR story bank for interview preparation.
 - `candidate/application-answers.md` — profile-aware reusable answer bank for ATS forms and outreach; read by `apply` and `draft`, appended after confirmed applications.
+- `candidate/evidence/claims.md` — reusable confirmed factual claims for signal-first resume plans.
+- `candidate/evidence/development-backlog.md` — learning and proof-of-work backlog for repeated gaps.
 - `config/session-reports.md` — Session Report format, paths, and lifecycle.
 - `strategy/search-profiles/*.md` — named profiles with fit/reject/priority rules.
 
@@ -60,8 +62,9 @@ Search-specific targets, fit signals, reject rules, priority rules, application 
 - `job-tracker:draft` — prepare recruiter/engineering/referral manual message drafts and save them in prep notes.
 - `job-tracker:status` — home base: pipeline state, top priorities, and what to do next.
 - `job-tracker:profile` — show, switch, validate, add, or remove profile configuration.
-- `job-tracker:cv` — create or update company-specific Markdown CV.
-- `job-tracker:fit` — score a CV against a vacancy via subagent when supported and suggest edits.
+- `job-tracker:tailor` — create or update company-specific Markdown CV.
+- `job-tracker:fit` — score vacancy suitability and priority via subagent when supported, then persist Fit in the tracker.
+- `job-tracker:match` — propose, apply, promote, and check signal-first CV improvements without inventing experience.
 - `job-tracker:stories` — maintain and map factual STAR stories for interview preparation.
 - `job-tracker:pdf` — export Markdown CV/cover letter to PDF.
 - `job-tracker:apply` — scout, prepare, fill, and optionally submit an ATS application after explicit user confirmation.
@@ -117,7 +120,7 @@ The skill files should not need candidate-specific edits.
 
 - Skills should end with a concise, context-specific `Next actions` footer when useful.
 - Footer must include the active profile, for example `Active profile: frontend`.
-- User-facing next actions should use `job-tracker:action` commands, such as `job-tracker:find`, `job-tracker:company ExampleCo`, `job-tracker:cv ExampleCo`, `job-tracker:draft ExampleCo`, `job-tracker:stories ExampleCo`, `job-tracker:apply ExampleCo`, `job-tracker:health`, `job-tracker:verify`, and `job-tracker:status`.
+- User-facing next actions should use `job-tracker:action` commands, such as `job-tracker:find`, `job-tracker:company ExampleCo`, `job-tracker:tailor ExampleCo`, `job-tracker:draft ExampleCo`, `job-tracker:stories ExampleCo`, `job-tracker:apply ExampleCo`, `job-tracker:health`, `job-tracker:verify`, and `job-tracker:status`.
 - Generate shortcuts dynamically using `config/next-actions.md`; do not treat shortcut hints as a fixed menu.
 - Show only relevant actions for the current result; do not show the full action dictionary.
 - Wait for the user to choose an action before running another workflow.

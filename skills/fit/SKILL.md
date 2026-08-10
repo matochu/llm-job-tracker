@@ -1,10 +1,12 @@
 ---
 name: job-tracker:fit
-description: "Scores a CV against a specific vacancy, checks configured CV style, keyword coverage, risks, interview readiness, and suggests concrete edits."
-argument-hint: "<path/to/resume.md> <vacancy-url-or-path-or-paste>"
+description: "Scores how suitable a vacancy is for the candidate, records Fit and priority in the tracker, and identifies hard gates and diligence gaps."
+argument-hint: "<company-or-vacancy> [vacancy-url-or-path-or-paste]"
 ---
 
-Review a CV against a specific vacancy.
+Review a vacancy against the candidate.
+
+Evaluate vacancy suitability, hard gates, priority, diligence, and logistics uncertainty. Persist the compact Fit result in the matching tracker row.
 
 ## Load Config
 
@@ -15,16 +17,15 @@ Before starting, read:
 3. `config/profile-resolution.md`, then the profile it resolves to
 4. `config/language.md`
 5. `config/paths.md`
-6. `strategy/criteria.md` (includes `## Fit Rubric` and `## Fit Score Bands`)
-7. `style/cv-style.md`
-8. `candidate/stories.md`
-9. `config/next-actions.md`
+6. `strategy/criteria.md` (especially `## Fit (/100)`, `## Hard Gates`, and `## Fit Score Bands`)
+7. `config/tracker-schema.md`
+8. `config/next-actions.md`
 
 Optionally, if the vacancy is already tracked, also read:
 - the matching row in `data/tracker.md` (for resolved profile, status, and company context)
-- `data/companies/[slug]/prep-notes.md` if it exists (Company-evidence for Culture & red flags dimension)
+- `data/companies/[slug]/prep-notes.md` if it exists (company research and diligence evidence)
 
-Absence of these optional files is fine — affected dimensions use `Unknown` / neutral 3 per the evidence matrix.
+Absence of these optional files is fine — record affected items as `Unknown` or `Not checked` and leave their numeric contribution unset.
 
 ## Profile Resolution
 
@@ -32,36 +33,36 @@ Follow `config/profile-resolution.md`.
 
 ## Subagent Execution
 
-Run the CV/vacancy fit review in a subagent when the current tool supports subagents.
+Run the vacancy Fit review in a subagent when the current tool supports subagents.
 
-When `job-tracker:run` needs multiple independent fit reviews, run them as a batch of parallel subagents when the tool runtime supports it. Each subagent receives only one CV/vacancy/profile context and must not edit files. If parallel subagents are unavailable, process the batch sequentially and state that batching was unavailable.
+When `job-tracker:run` needs multiple independent Fit reviews, run them as a batch of parallel subagents when the tool runtime supports it. Each subagent returns a read-only vacancy review for one vacancy/profile context; the main agent persists the tracker result. If parallel subagents are unavailable, process the batch sequentially and state that batching was unavailable.
 
 Main agent responsibilities:
 
-1. Resolve the CV path, vacancy source, and profile context.
-2. Spawn one subagent with the bounded task: review this CV against this vacancy using the resolved profile and configured CV style.
-3. Give the subagent only the relevant files, URL/text, and scoring/output requirements.
-4. Do not ask the subagent to edit files.
-5. Review the subagent result, then produce the final user-facing answer with the required footer.
+1. Resolve the company/vacancy source and profile context.
+2. Spawn one subagent with the bounded task: score this vacancy against the candidate using the resolved profile and candidate constraints.
+3. Give the subagent only the relevant candidate files, prep notes, URL/text, and Fit scoring requirements.
+4. Have the subagent return the review; the main agent persists the compact Fit result in the matching tracker row.
+5. Produce the final user-facing answer after persistence.
 
 Subagent responsibilities:
 
-- read the CV, vacancy, resolved profile, `style/cv-style.md`, and `strategy/criteria.md` (including `## Fit Rubric`)
+- read the vacancy, candidate profile, resolved profile, company prep notes, and the Fit sections of `strategy/criteria.md`
 - check Hard Gates (profile reject rules + candidate hard constraints) → PASS / DISQUALIFIED / UNRESOLVED
-- score the 6-dimension rubric from `strategy/criteria.md`, citing only the evidence types that apply per the evidence matrix; mark Unknown + score 3 when evidence is absent; raise UNRESOLVED (not neutral 3) when logistics evidence is absent while a hard constraint applies
-- never fabricate external signals (Glassdoor, comp, referral, reputation) not present in loaded files
+- calculate `Fit /100`
+- keep Unknown, Not checked, and Not applicable as separate non-numeric states
+- use only sourced external signals for Glassdoor, compensation, referrals, and reputation
 - report any Hard Gate hit with the triggering rule or constraint
-- score fit, style, keyword coverage, risks, and interview readiness
-- suggest concrete edits without applying them
-- return a concise structured review for the main agent to integrate
+- score professional fit, seniority/scope, logistics/constraints, trajectory, risks, and required diligence questions
+- return a concise structured review for the main agent to integrate and persist
 
 If subagents are unavailable, perform the review in the main agent and state that subagent execution was unavailable.
 
-If this skill is called by `job-tracker:run`, its output is an internal fit-review result for the orchestrator. Suggested CV edits, PDF export, or tracker updates must be added to the `job-tracker:run` internal action queue when appropriate, not treated as user-facing stop points. Report `Run progress` and the exact `Next internal step:` when runnable internal work remains.
+If this skill is called by `job-tracker:run`, its output is an internal Fit result. The orchestrator must immediately update the matching tracker row with `Fit`, priority, the checked date, and a concise risk/next-step summary before continuing. CV work belongs to later `match`/`tailor` steps.
 
 ## Workflow
 
-1. Read the CV from the first argument or ask for it if missing.
+1. Resolve the company or vacancy from the first argument; use the second argument when supplied.
 2. Read the vacancy from URL, file path, or pasted text.
 3. Parse vacancy:
    - level and IC/management shape
@@ -76,26 +77,25 @@ If this skill is called by `job-tracker:run`, its output is an internal fit-revi
    Emit PASS / DISQUALIFIED / UNRESOLVED with the triggering rule or constraint.
    - DISQUALIFIED → record "Disqualified by rule: \<rule\>"; proceed to score for reference but override the verdict.
    - UNRESOLVED → record "UNRESOLVED: clarify \<constraint\>"; proceed to score normally but forbid "apply now" in the recommendation.
-5. Score fit using the `## Fit Rubric` in `strategy/criteria.md`. Score each of the 6 dimensions 1–5 per the anchors and evidence matrix. `Total = (Σ of 6) × 2`. Apply the fit score bands from the resolved profile's `## Fit Score Bands` section to determine the verdict. If the profile has no `## Fit Score Bands` section, use the defaults from `strategy/criteria.md`.
+5. Score `Fit` only using the Fit rubric in `strategy/criteria.md` and apply the profile's `## Fit Score Bands`.
    - If Hard Gate is DISQUALIFIED, override verdict to "Disqualified by rule" regardless of numeric score.
    - If Hard Gate is UNRESOLVED, keep the band verdict but change the recommendation to "clarify \<constraint\> first."
-   - Application ROI / effort (referral, competition, deadline, tailoring cost) shapes the Recommendation only — do not add it to the total.
-6. Check CV style and hygiene:
-   - forbidden sections or phrases
-   - career expectations quality
-   - keyword coverage
-   - over-targeting or invented evidence
-   - readability and ATS compatibility
-7. Suggest concrete edits. Do not apply edits unless the user asks.
-8. Match existing interview stories from `candidate/stories.md` to the vacancy themes using story IDs. Report `Strong`, `Workable`, `Stretch`, or `Gap` for each important interview theme. If coverage is missing, suggest `job-tracker:stories [company-or-topic]` questions instead of inventing stories.
-9. If the user asks, apply edits and suggest `job-tracker:pdf [resume.md]`.
+   - Set Priority from the shared Fit bands and Hard Gate state. Use referral, competition, deadline, and tailoring effort only for the recommendation route.
+6. Investigate an Unknown only when it can change a Hard Gate or the apply/skip decision. Check the official vacancy or ATS page and saved company research; if still unresolved, record one clarification question.
+7. Persist the result when a matching tracker row exists:
+   - use `node scripts/tracker.js set-field --field Fit --value "<score>/100" --date <today>`
+   - use `node scripts/tracker.js set-field --field Priority --value "<P1|P2|P3>" --date <today>` when the table has a Priority column
+   - use `set-field` for `Notes`, `Detail`, or `Next` only when that column exists; preserve the lifecycle `Status` cell and keep Fit narrative in review metadata
+   - keep the persisted summary short: hard-gate state, top risk, and next action
+   Persist only an existing unique tracker row. If none exists, report `Tracker persistence: skipped — no unique tracked vacancy`.
+8. If CV alignment work is useful, queue `job-tracker:match propose [company-or-vacancy]` as the next internal step.
 
 ## Output
 
 Reply in the configured assistant language using this structure:
 
 ```md
-# CV Fit Review — [Company / Role]
+# Vacancy Fit Review — [Company / Role]
 
 ## Vacancy Snapshot
 
@@ -107,48 +107,43 @@ Reply in the configured assistant language using this structure:
 
 - [PASS | DISQUALIFIED: \<rule or constraint\> | UNRESOLVED: \<constraint to clarify\>]
 
-## Score
+## Fit Score
 
-| Dimension | Score (1–5) | Evidence | Cited | Rationale |
-|---|---:|---|---|---|
-| Requirements match | | CV + JD | | |
-| Profile alignment | | JD + Profile | | |
-| Seniority & scope | | CV + JD | | |
-| Compensation & logistics | | JD + Candidate | | |
-| Culture & red flags | | Company + JD | | |
-| Growth & trajectory | | CV + JD/Profile | | |
+- **Fit:** /100 — how suitable this vacancy is for the candidate.
 
-**Total: NN/60** — **Verdict: [Strong apply | Apply with tailoring | Low ROI / skip | Disqualified by rule]**
+**Priority:** [P1 | P2 | P3]
+**Verdict:** [Strong apply | Apply | Low ROI / skip | Disqualified by rule]
 
-*(UNRESOLVED Hard Gate does not change the band but blocks an "apply now" recommendation.)*
+*(For an UNRESOLVED Hard Gate, recommend clarification before applying. Unknown and Not checked remain separate from the Fit calculation.)*
 
-## Application ROI / Effort
+## Fit Evidence
 
-- referral path, competition, deadline, tailoring cost, pipeline capacity
+| Area | Evidence | Status | Fit impact | Rationale |
+|---|---|---|---:|---|
 
-**Recommendation:** [apply now | tailor top gaps first | get referral first | clarify \<constraint\> first | defer | skip]
+## Clarifications
 
-## Style / Hygiene
+- List only questions that can change a Hard Gate or the apply/skip decision.
 
-- ...
+## Recommendation
 
-## Top Gaps
-
-1. ...
-
-## Concrete Edits
-
-- ...
+- [apply now | run Match first | get referral first | clarify \<constraint\> first | research first | defer | skip]
 
 ## Risks
 
 - ...
 
-## Interview Stories To Prepare
+## Tracker Persistence
 
-- Use story IDs from `candidate/stories.md`.
-- Include fit level and framing notes for each story.
-- List gaps as questions for `job-tracker:stories`, not fabricated examples.
+- Matching tracker row: [company / role / URL]
+- Fit written: [yes / skipped — reason]
+- Priority written: [yes / skipped — reason]
+- Checked date written: [yes / skipped — reason]
+- Compact risk / next step written: [yes / skipped — reason]
+
+## Next Internal Step
+
+- `job-tracker:match propose [company-or-vacancy]` when the role passes the Fit decision and CV alignment is worthwhile.
 
 Active profile: <slug>
 

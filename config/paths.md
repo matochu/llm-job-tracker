@@ -11,7 +11,7 @@ path registry; skills embed literal paths but must match the values listed here.
 - **Candidate (`candidate/`):** `candidate/candidate.md`, `candidate/stories.md`, `candidate/application-answers.md`, base CVs under `candidate/cv/`
 - **Strategy (`strategy/`):** `strategy/search-profiles/*.md`, `strategy/sources.md`, `strategy/criteria.md`
 - **Style (`style/`):** `style/cv-style.md`, `style/outreach-style.md`
-- **Templates (`templates/`):** `templates/resume-template.md`, `templates/prep-notes-template.md`, `templates/pr-backlog-template.md`
+- **Templates (`templates/`):** `templates/resume-template.md`, `templates/match-template.md`, `templates/prep-notes-template.md`, `templates/pr-backlog-template.md`
 - **Data / runtime (`data/`):** `data/tracker.md`, `data/companies/`
 
 ## Runtime Artifacts
@@ -20,6 +20,7 @@ path registry; skills embed literal paths but must match the values listed here.
 - **Companies directory:** `data/companies/`
 - **Company prep notes:** `data/companies/[slug]/prep-notes.md`
 - **Company CV:** `data/companies/[slug]/resume.md`
+- **Company match review:** `data/companies/[slug]/match.md`
 - **Base CV:** `candidate/cv/cv-base.md`
 - **Story bank:** `candidate/stories.md`
 - **Application answer bank:** `candidate/application-answers.md`

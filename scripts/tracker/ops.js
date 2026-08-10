@@ -158,6 +158,26 @@ export function setStatus(markdown, values) {
   return parsed.lines.join('\n');
 }
 
+export function setField(markdown, values) {
+  if (!values.field) throw new Error('--field is required');
+  if (values.value == null) throw new Error('--value is required');
+  const canonical = canonicalField(values.field);
+  if (['company', 'profile', 'role', 'url', 'added', 'source'].includes(canonical)) {
+    throw new Error(`Field ${values.field} cannot be changed with set-field`);
+  }
+  const parsed = parseTables(markdown);
+  const match = requireSingleMatch(parsed, values, values.section ?? '');
+  if (!setCell(parsed.lines, match.table, match.row, canonical, values.value)) {
+    throw new Error(`Matched table has no ${values.field} column`);
+  }
+  if (values.date) {
+    setCell(parsed.lines, match.table, match.row, 'Updated', values.date) ||
+      setCell(parsed.lines, match.table, match.row, 'Checked', values.date) ||
+      setCell(parsed.lines, match.table, match.row, 'Date', values.date);
+  }
+  return parsed.lines.join('\n');
+}
+
 export function bumpDate(markdown, values) {
   if (!values.field || !values.date) throw new Error('--field and --date are required');
   const canonicalFieldName = canonicalField(values.field);

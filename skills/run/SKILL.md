@@ -37,7 +37,7 @@ The first argument is an optional profile slug. Passing it here is a deliberate 
 
 ## Scope
 
-This skill is an orchestrator. It should not duplicate the implementation logic of `job-tracker:find`, `job-tracker:company`, `job-tracker:draft`, `job-tracker:cv`, `job-tracker:fit`, `job-tracker:stories`, or `job-tracker:pdf`.
+This skill is an orchestrator. It should not duplicate the implementation logic of `job-tracker:find`, `job-tracker:company`, `job-tracker:draft`, `job-tracker:tailor`, `job-tracker:fit`, `job-tracker:match`, `job-tracker:stories`, or `job-tracker:pdf`.
 
 It should run autonomously by default: run skills in sequence, inspect their results, update `data/tracker.md` between stages, and continue as far as safely possible without asking for confirmation after each step.
 
@@ -47,9 +47,9 @@ It never sends applications, emails, LinkedIn messages, connection requests, or 
 
 QA reviewer gates (intake / prep / final) are defined in `## Reviewer Gates` below. Run each gate at the designated step. When subagent execution or a fresh context is available, run each gate in a fresh subagent so review context stays independent from the producing step.
 
-Do not bypass child skills by reconstructing their expected artifacts manually. `job-tracker:run` must call `job-tracker:company` for prep-note research, `job-tracker:draft` for `### Manual Message Drafts`, `job-tracker:cv` for CV tailoring, `job-tracker:fit` for fit review, `job-tracker:stories` for interview story mapping, and `job-tracker:pdf` for PDF export.
+Do not bypass child skills by reconstructing their expected artifacts manually. `job-tracker:run` must call `job-tracker:company` for prep-note research, `job-tracker:draft` for `### Manual Message Drafts`, `job-tracker:tailor` for CV tailoring, `job-tracker:fit` for fit review, `job-tracker:match` for signal-first proposals, explicit claim promotion, and checks when requested or needed, `job-tracker:stories` for interview story mapping, and `job-tracker:pdf` for PDF export.
 
-When tracker row updates are needed inside the run, prefer `node scripts/tracker.js` commands (`add-lead`, `move`, `set-status`, `bump-date`) over direct Markdown table edits or shell text replacement. Profile switching must always go through `job-tracker:profile use`; do not edit `config/settings.md` directly from `job-tracker:run`.
+When tracker row updates are needed inside the run, prefer `node scripts/tracker.js` commands (`add-lead`, `move`, `set-status`, `set-field`, `bump-date`) over direct Markdown table edits or shell text replacement. Profile switching must always go through `job-tracker:profile use`; do not edit `config/settings.md` directly from `job-tracker:run`.
 
 ## Reviewer Gates
 
@@ -167,8 +167,9 @@ Runnable internal steps include:
 - intake reviewer gate (see `## Reviewer Gates`)
 - `job-tracker:company`
 - `job-tracker:draft`
-- `job-tracker:cv`
+- `job-tracker:tailor`
 - `job-tracker:fit`
+- `job-tracker:match`
 - `job-tracker:stories`
 - `job-tracker:pdf`
 - tracker/prep-note updates
@@ -177,7 +178,7 @@ Runnable internal steps include:
 
 Pending or running background subagents count as runnable internal work until their result has been collected and recorded. Do not end a turn silently after starting a background fit review, reviewer gate, or other subagent. Either wait for the result and continue the state machine, or return `paused-resumable` with the required single `Continue Run` next action.
 
-Never end a `job-tracker:run` response with vague continuation prose such as `Next step: job-tracker:fit`, `Наступний крок: job-tracker:fit`, or `Continue with job-tracker:cv`. Use `Next internal step: job-tracker:X` while continuing internally, or the `paused-resumable` footer below if control must return to the user.
+Never end a `job-tracker:run` response with vague continuation prose such as `Next step: job-tracker:fit`, `Наступний крок: job-tracker:fit`, or `Continue with job-tracker:tailor`. Use `Next internal step: job-tracker:X` while continuing internally, or the `paused-resumable` footer below if control must return to the user.
 
 ## Resumable Pause UX
 
@@ -192,9 +193,9 @@ A `paused-resumable` response must include:
 - `Run progress` with the last completed child step and files/artifacts changed.
 - `Active profile: <slug>`.
 - exactly one user-facing `Next actions` item:
-  `- [n] Continue Run (Recommended) — resume `job-tracker:run` from the latest Session Report and execute the next internal step`
+  `` `n`. Continue Run (Recommended) — resume `job-tracker:run` from the latest Session Report and execute the next internal step ``
 
-Do not list child skills such as `job-tracker:company`, `job-tracker:draft`, `job-tracker:cv`, `job-tracker:fit`, `job-tracker:stories`, or `job-tracker:pdf` as user-facing `Next actions` in `paused-resumable`. They belong inside the plan, `Resume point`, or `Next internal step`.
+Do not list child skills such as `job-tracker:company`, `job-tracker:draft`, `job-tracker:tailor`, `job-tracker:fit`, `job-tracker:match`, `job-tracker:stories`, or `job-tracker:pdf` as user-facing `Next actions` in `paused-resumable`. They belong inside the plan, `Resume point`, or `Next internal step`.
 
 Template:
 
@@ -203,22 +204,22 @@ Run plan:
 1. [done] Verify ExampleCo roles
 2. [done] Company research
 3. [done] Manual message drafts
-4. [done] CV tailoring
-5. [current] Fit review
-6. [pending] Story mapping if fit gaps appear
-7. [pending] PDF export if fit is strong
+4. [done] Vacancy Fit and tracker persistence
+5. [current] Match proposal
+6. [pending] Story mapping if interview gaps appear
+7. [pending] PDF export if Fit and Match allow it
 8. [pending] Final verification
 
 Resume point:
-- Last completed step: `/job-tracker:cv ExampleCo`
-- Next safe step: `/job-tracker:fit data/companies/exampleco/resume.md ExampleCo`
-- Required input: none
-- Can continue automatically: yes
+- Last completed step: `/job-tracker:fit ExampleCo`
+- Next safe step: `/job-tracker:match propose ExampleCo`
+- Required input: approved proposal IDs before CV editing
+- Can continue automatically: no
 
 Active profile: ai
 
-Next actions:
-- [n] Continue Run (Recommended) — resume `/job-tracker:run` from the latest Session Report and execute the next internal step
+Next actions (reply with a letter, e.g. `n`):
+`n`. Continue Run (Recommended) — resume `/job-tracker:run` from the latest Session Report and execute the next internal step
 ```
 
 ## Internal Action Queue
@@ -231,7 +232,7 @@ For each queued item, track:
 - target: company, file path, vacancy URL, or tracker section
 - status: pending / running / done / skipped / blocked
 - reason: why it is queued, skipped, or blocked
-- dependency: previous item or condition, such as fit score threshold before PDF export
+- dependency: previous item or condition, such as Fit threshold before PDF export
 
 Show the queue in progress updates when useful, but do not present it as user-facing `Next actions`.
 
@@ -291,7 +292,7 @@ Do not pause for fit risks, stack gaps, missing nice-to-have keywords, weak cont
 `job-tracker:run` writes one Session Report per run, following `config/session-reports.md`.
 
 - At run start, create `.sessions/reports/[id].run.md` with `Status: running` and fill `Goal`, `Plan`, and `Resume Point`. Use a local-timezone timestamp `YYYY-MM-DDTHHMMSS` as the `ID`.
-- Update the report after every child skill and tracker update, including `job-tracker:find`, `job-tracker:verify`, `job-tracker:company`, `job-tracker:draft`, `job-tracker:cv`, `job-tracker:fit`, `job-tracker:stories`, and `job-tracker:pdf`: refresh `Updated`, `Plan`, `Progress`, `Tracker Updates`, `Files Changed`, `Artifacts`, and `Resume Point`.
+- Update the report after every child skill and tracker update, including `job-tracker:find`, `job-tracker:verify`, `job-tracker:company`, `job-tracker:draft`, `job-tracker:tailor`, `job-tracker:fit`, `job-tracker:match`, `job-tracker:stories`, and `job-tracker:pdf`: refresh `Updated`, `Plan`, `Progress`, `Tracker Updates`, `Files Changed`, `Artifacts`, and `Resume Point`.
 - `Resume Point` must always match the latest completed work. Do not leave `Last completed step` or `Next safe step` pointing to an older step after progress has advanced.
 - Record `Decisions` and `Blockers` when they happen, not only at the end.
 - On the final summary, set `Status: done` (or `blocked`/`abandoned`) and fill `Summary`, `Resume Point`, and `Agent Insights`.
@@ -318,12 +319,14 @@ Do not pause for fit risks, stack gaps, missing nice-to-have keywords, weak cont
    - update `data/tracker.md` after company research: active/monitoring/archive, verified date, prep status, role status
    - if useful contacts exist, run `job-tracker:draft [company]` so `### Manual Message Drafts` is prepared in prep notes
    - update `data/tracker.md` or prep notes after outreach draft preparation: mark manual drafts prepared, not sent
-   - if the role remains active and worth applying to, run `job-tracker:cv [company]`
-   - update `data/tracker.md` after CV tailoring: CV ready or blocked
-   - run `job-tracker:fit [resume.md] [vacancy]`; `job-tracker:fit` must use subagent execution when supported
-   - update `data/tracker.md` after fit review: score, risks, and recommended next state
+   - run `job-tracker:fit [company-or-vacancy]`; `job-tracker:fit` must use subagent execution when supported, calculate Fit only, and persist Fit/priority/date in the tracker
+   - when CV maximisation is requested or the role passes the Fit decision, run `job-tracker:match propose [company-or-vacancy]`; never auto-apply or auto-promote the review
+   - when Match proposes CV edits, mark the role as awaiting explicit approval; do not run `tailor`, Match check, or PDF work for that role until approval arrives. Continue with other selected roles.
+   - after explicit approval, run `job-tracker:match apply [company]`; it calls `job-tracker:tailor` with the approved proposals, then run `job-tracker:match check [resume.md] [vacancy]`
+   - after explicit confirmation of reusable claims, run `job-tracker:match promote [company]` and keep company-specific wording scoped to that review
+   - verify that the Fit result was persisted in `data/tracker.md`; keep detailed Match evidence in `data/companies/[slug]/match.md`
    - run `job-tracker:stories [company]` when the fit review exposes important interview themes, gaps, or role-specific behavioral risks
-   - run `job-tracker:pdf [resume.md]` only when the fit is strong enough and the Markdown CV is ready
+   - run `job-tracker:pdf [resume.md]` only after Match check passes and Fit allows application work
    - update `data/tracker.md` after PDF export: PDF ready or skipped with reason
 7. After a selected company or batch is processed, run the **prep reviewer gate** (see `## Reviewer Gates`). Prefer fresh-subagent execution when available. Apply narrow tracker/note fixes when the verdict is `needs_fix`, then continue unless the verdict is `blocked`.
 8. Before the final summary, run the **final reviewer gate** (see `## Reviewer Gates`). Prefer fresh-subagent execution when available. The final summary must reflect its warnings, blockers, and continuation verdict.
@@ -346,7 +349,7 @@ Soft blockers should not pause the whole run. Record them, skip the affected ste
 - profile fit is weak or rejected
 - role would benefit from clarification before CV work
 - contact path is useful but no CV should be prepared yet
-- `job-tracker:fit` reports a low score or serious truthfulness/style risk
+- `job-tracker:fit` reports a low score or a Hard Gate clarification
 
 When a soft blocker appears, update `data/tracker.md` with the reason and include the item in the final summary. Ask clarification questions only in the final summary unless the whole run is blocked by a hard blocker.
 
@@ -357,7 +360,7 @@ Update `data/tracker.md` frequently, not only at the end:
 - after `job-tracker:find`
 - after each `job-tracker:company`
 - after each `job-tracker:draft`
-- after each `job-tracker:cv`
+- after each `job-tracker:tailor`
 - after each `job-tracker:fit`
 - after each `job-tracker:pdf`
 - whenever a role is skipped, blocked, moved to Monitoring, or archived
@@ -375,7 +378,7 @@ Reply in the configured assistant language and include:
 - run progress and next internal step for intermediate updates
 - run mode and selection criteria
 - source/search summary
-- per-company table with company, profile, role, status, prep notes, manual message drafts, CV, fit score, PDF, tracker update, and next step
+- per-company table with company, profile, role, status, prep notes, manual message drafts, CV, Match, Fit, PDF, tracker update, and next step
 - files changed
 - skipped or blocked items with reasons
 - manual user actions, when relevant, without shortcut letters
@@ -385,7 +388,7 @@ Reply in the configured assistant language and include:
   - choose whether to export PDF despite fit risk
   - choose whether to move a company to Monitoring or Archive
 - final recommended next action
-- for `paused-resumable`, the exact single `[n] Continue Run` footer from the Resumable Pause UX section
+- for `paused-resumable`, the exact single `` `n`. Continue Run `` footer from the Resumable Pause UX section
 - for `blocked` or `done`, a footer with `Active profile: <slug>` and context-specific `job-tracker:action` next actions using `config/next-actions.md`; `Next actions` must contain only agent-runnable `job-tracker:*` actions, while user-side LinkedIn/email/application work must be listed separately under `Manual user actions`
 
 Never treat message drafts as permission to apply, submit, send, or contact anyone. Use wording like `manual message draft prepared`; the user still writes/sends manually outside the skill.

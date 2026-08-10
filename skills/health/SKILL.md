@@ -26,7 +26,7 @@ Also get the current date and timezone from the execution environment or system 
 
 This skill checks integrity. It does not perform job discovery, company research, manual message draft preparation, CV tailoring, fit review, PDF export, or outreach/application actions.
 
-The one exception: health may seed missing protected-zone files (never overwriting existing ones) and apply in-file migrations from `migrations/<version>.md` — both gated by explicit user confirmation before any write. All other recommended fixes are reported only; the user applies them manually or by running the relevant skill.
+The one exception: health may seed missing protected-zone files (never overwriting existing ones) and apply idempotent workspace migrations from `migrations/<version>.md`, including safe artifact renames when explicitly specified — both gated by explicit user confirmation before any write. All other recommended fixes are reported only; the user applies them manually or by running the relevant skill.
 
 Use it when the user asks whether the workspace is consistent, when tracker state looks suspicious, after large `job-tracker:run` batches, or before fixing confusing pipeline state.
 
@@ -74,7 +74,7 @@ Distinguish skip reasons:
 - **Skipped — not applicable (e.g. workspace mode for a plugin-only step):** ok, counts as satisfied.
 - **Skipped — source missing or unresolvable:** not satisfied. Report as `warning`. Do **not** count this step as complete when deciding whether to bump `config/.migrated-version`.
 
-### Apply pending in-file migrations
+### Apply pending workspace migrations
 
 Determine the pending migration range: `(migrated-version, current-code-version]`.
 
@@ -86,7 +86,7 @@ If pending migrations exist:
 1. Show the user a summary of which migration files will be applied and what each step does.
 2. Ask for confirmation before applying.
 3. Apply each migration file's steps in order, verifying each step's check condition before writing. Skip steps where the marker already exists (idempotent guard).
-4. On the first step that cannot be applied (unexpected file structure, missing heading, write error, or source missing): stop immediately. Report the exact failed step. Do **not** update `config/.migrated-version`. The user can re-run `job-tracker:health` safely — already-applied steps will be skipped by their idempotent checks.
+4. On the first step that cannot be applied (unexpected file structure, missing heading, write/move error, or source missing): stop immediately. Report the exact failed step. Do **not** update `config/.migrated-version`. The user can re-run `job-tracker:health` safely — already-applied steps will be skipped by their idempotent checks.
 5. After all steps in all pending migration files either succeed or are skipped as "already present / not applicable": write the current code version to `config/.migrated-version`. If any step was skipped because its source was missing or unresolvable, do **not** bump the version — treat it the same as a failure.
 6. Report each applied step as `info` in the issue table.
 

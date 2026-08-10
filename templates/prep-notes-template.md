@@ -17,10 +17,11 @@
 
 ## People / Referrals
 
-- Recruiter:
-- Hiring manager:
-- Potential referrals:
-- Friends / warm intros:
+| Name | Current role | Company | Location | LinkedIn | Degree / mutuals | Source + verified | Priority |
+|---|---|---|---|---|---|---|
+
+- Add a row only after the direct LinkedIn profile was opened and identity, current company, and role were verified.
+- Do not save search results, company/People pages, posts, `/pub/dir/`, or guessed URLs as a contact.
 - Outreach status:
 
 ## Questions To Clarify

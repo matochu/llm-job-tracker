@@ -237,12 +237,13 @@ PDF export uses `scripts/generate_pdf.py`. The generator looks for `weasyprint` 
 2. `job-tracker:find` searches configured sources, verifies new leads, and adds accepted roles to `Raw Pipeline`. For a single posting URL discovered manually, use `job-tracker:import <url>` as a faster single-URL bridge into `Raw Pipeline`.
 3. `job-tracker:company [Company]` researches a promising company and creates or updates `data/companies/[company]/prep-notes.md`.
 4. `job-tracker:draft [Company]` prepares manual recruiter, engineering, founder, or referral message drafts in prep notes. It never sends them.
-5. `job-tracker:cv [Company]` creates or updates `data/companies/[company]/resume.md`.
-6. `job-tracker:fit data/companies/[company]/resume.md [job-url]` checks fit, risks, and edits before user-side application decisions.
-7. `job-tracker:stories [Company]` maps factual interview stories to the role when interview preparation or fit gaps need coverage.
-8. `job-tracker:pdf data/companies/[company]/resume.md` generates the recruiter-ready PDF.
-9. `job-tracker:apply [Company|application-url]` scouts/fills an ATS form and submits only after explicit user confirmation.
-10. Update `data/tracker.md` after outreach, application, replies, interviews, closures, or deferrals. Agents should prefer `node scripts/tracker.js` for row updates instead of manual Markdown table surgery.
+5. `job-tracker:fit [Company-or-vacancy]` scores vacancy suitability, hard gates, priority, and records Fit in the tracker.
+6. `job-tracker:match propose [Company-or-vacancy]` scores CV Match and proposes safe evidence-first CV improvements.
+7. After approval, `job-tracker:match apply [Company]` calls `job-tracker:tailor` to update `data/companies/[company]/resume.md`, then `job-tracker:match check` verifies it.
+8. `job-tracker:stories [Company]` maps factual interview stories to the role when interview preparation needs coverage.
+9. `job-tracker:pdf data/companies/[company]/resume.md` generates the recruiter-ready PDF.
+10. `job-tracker:apply [Company|application-url]` scouts/fills an ATS form and submits only after explicit user confirmation.
+11. Update `data/tracker.md` after outreach, application, replies, interviews, closures, or deferrals. Agents should prefer `node scripts/tracker.js` for row updates instead of manual Markdown table surgery.
 
 During `job-tracker:run`, child-skill results are internal progress, not user-facing stop points. `job-tracker:run` should continue through its plan until the final summary or a hard blocker. It must not report `done` while selected leads remain in the internal queue, background subagents are running, or skipped selected leads lack tracker-recorded real reasons. If a turn must end while the run can continue automatically, it should return the `paused-resumable` state with the single `Continue Run` next action.
 
@@ -339,8 +340,9 @@ Use `job-tracker:action` commands to run skills:
 | ----------------------------------- | ------------------------------------------------------------------------------------------- |
 | `job-tracker:company Company`       | research one company, ATS, active roles, contacts, tech stack, and prep notes               |
 | `job-tracker:draft Company`         | prepare and save manual recruiter, engineering-manager, founder, or referral message drafts |
-| `job-tracker:cv Company`            | create or update a company-specific Markdown CV                                             |
-| `job-tracker:fit resume.md job-url` | score a CV against a vacancy via subagent and suggest concrete edits                        |
+| `job-tracker:tailor Company`       | create or update a company-specific Markdown CV from approved Match proposals               |
+| `job-tracker:fit Company-or-vacancy` | score vacancy suitability and persist Fit/priority in the tracker                    |
+| `job-tracker:match propose Company-or-vacancy` | score CV Match and propose evidence-first CV improvements                  |
 | `job-tracker:stories [Company]`     | map or maintain factual STAR stories for interview preparation                              |
 | `job-tracker:pdf resume.md`         | export a Markdown CV or cover letter to PDF using the configured generator                  |
 | `job-tracker:apply Company\|url`    | scout, prepare, fill, and optionally submit an ATS application after explicit confirmation  |
