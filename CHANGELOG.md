@@ -4,13 +4,32 @@ All notable changes to this project will be documented in this file.
 
 This project follows semantic versioning.
 
-## Unreleased
+## 0.5.0 - 2026-08-07
+
+### Added
+
+- `job-tracker:match` — signal-first CV matching workflow with explicit `propose`, `apply`, `promote`, and `check` modes, reusable evidence promotion, and candidate-source update review.
+- Separate `Match` and `Fit` indicators: `Match` measures how well the current CV proves the vacancy requirements; `Fit` measures how suitable the vacancy is for the candidate and its priority.
+- Alternative evidence paths for missing compensation, company diligence, logistics, and other important unknowns. Unknown data is no longer converted into a numeric neutral score.
+- `data/companies/[slug]/match.md` and `templates/match-template.md` for saved vacancy/CV match reviews.
+- `migrations/0.5.0.md` for existing workspaces adopting Match/Fit scoring and the new match artifact paths.
+
+### Changed
+
+- Profile fit thresholds now use `/100` bands instead of `/60`.
+- `job-tracker:match` and `job-tracker:tailor` are the canonical names for match review and company-specific CV tailoring; stale installed skill directories are pruned during update.
+- `job-tracker:fit` now owns vacancy Fit, hard gates, priority, and tracker persistence; `job-tracker:match` owns CV Match and evidence-first CV changes without recalculating Fit.
+- Added tracker `set-field` support for narrow Fit/priority/date writes without overwriting lifecycle status.
+- `style/outreach-style.md` and `job-tracker:draft` — outreach messages now open with a _confirmed_ personal-motivation fact (real product use, a specific known company detail) instead of a keyword/skill-match list, never mention gaps/weaknesses, ask exactly one thing per message, and keep referral asks soft and varied instead of a fixed template. `Engineering Manager / Tech Lead` is now `Engineering Manager / Tech Lead / VP`. Added a `## Language` section: outreach defaults to English; Ukrainian only when the contact's Ukrainian-language communication is confirmed (a 🇺🇦 tracker flag alone is not confirmation).
+- Outreach contact routes are now explicit: recruiter and cold hiring-manager/VP messages ask only for process direction; employee contacts ask for team context first; only a confirmed warm referrer may receive a soft direct referral ask. VP outreach is limited to role/team-linked or warm contacts. Each saved draft includes an `Opener basis` review note with its confirmed fact and source, or records that it opened directly from the ask.
+- Contact research now verifies and stores direct LinkedIn profiles before recording a contact; generic LinkedIn URLs are forbidden in contact rows. `job-tracker:draft` uses only verified direct-profile contacts.
 
 ### Fixed
 
 - CLI `init`/`update` "Next steps" output, `README.md`, `START_HERE.md`, and `job-tracker:status` now print `/job-tracker:setup`, `/job-tracker:health`, and `/job-tracker:status` in the slash-command form, matching the convention used everywhere else. `README.md` and `START_HERE.md` no longer bury the chat-only invocation as a shell comment inside a `bash` code block. Each is now its own step, labeled "in your LLM chat, not the terminal."
 - `job-tracker:company` no longer relies only on a target company's LinkedIn "People you may know" widget for referral discovery. That widget structurally excludes 1st-degree connections (LinkedIn only surfaces 2nd/3rd-degree suggestions there), so an existing connection at the company could be missed no matter how many times the page was reloaded. The workflow now also runs an explicit LinkedIn People Search filtered to `Connections: 1st` with the company name.
 - `strategy/sources.md` clarifies that `data/network/connections.csv` and legacy `docs/*referrals*.md` files are point-in-time snapshots, not a live sync — a "no match" there doesn't rule out a 1st-degree contact who joined or changed company after the snapshot date.
+- `Next actions` footers now end with a one-line reply hint (`Reply with a letter (e.g. \`r\`), or combine several (e.g. \`r+d\`).`), and `## Action Handling` explicitly documents that the bracketed letter is the whole expected reply (brackets aren't part of it) and that multiple shortcuts in one reply (`c+f`, `c f`, `cf`) mean "run both."
 
 ## 0.4.5 - 2026-07-01
 
@@ -28,7 +47,7 @@ This project follows semantic versioning.
 ### Fixed
 
 - `node scripts/tracker.js move --from raw --to active` no longer throws `cannot preserve columns` when the Raw Pipeline row has `Added`/`Source` values and the Active Pipeline table has no `Notes`/`Detail` column — those two fields are intake-only metadata and are now dropped silently instead of blocking the move. Other genuinely unmapped columns still raise the error.
-- That same drop no longer applies when the destination table *does* have a `Notes`/`Detail` column (e.g. `raw` → `archive`/`monitoring`): `Added`/`Source` are stashed there as before. The intake-metadata drop only kicks in as a last resort, when there is truly nowhere to preserve the value.
+- That same drop no longer applies when the destination table _does_ have a `Notes`/`Detail` column (e.g. `raw` → `archive`/`monitoring`): `Added`/`Source` are stashed there as before. The intake-metadata drop only kicks in as a last resort, when there is truly nowhere to preserve the value.
 
 ## 0.4.4 - 2026-07-01
 
