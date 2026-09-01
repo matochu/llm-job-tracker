@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 This project follows semantic versioning.
 
+## 0.5.1 - 2026-08-12
+
+### Added
+
+- `job-tracker:gap` — explicit gap-closure workflow with `plan`, `update`, `verify`, and `promote` modes for learning plans, bounded POCs, evidence collection, personal-project eligibility, and truthful interview framing.
+- `candidate/evidence/backlog.md` — canonical candidate backlog for closing evidence gaps without presenting learning or POC work as employment experience.
+- `migrations/0.5.1.md` — registers the new backlog path for existing workspaces that use health migrations.
+
+### Changed
+
+- `job-tracker:match`, `job-tracker:stories`, and `job-tracker:tailor` now use the canonical backlog and distinguish a gap refusal from safe gap-closure help.
+
 ## 0.5.0 - 2026-08-07
 
 ### Added
