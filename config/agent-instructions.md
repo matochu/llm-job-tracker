@@ -46,7 +46,7 @@ Search-specific targets, fit signals, reject rules, priority rules, application 
 - `candidate/stories.md` — factual STAR story bank for interview preparation.
 - `candidate/application-answers.md` — profile-aware reusable answer bank for ATS forms and outreach; read by `apply` and `draft`, appended after confirmed applications.
 - `candidate/evidence/claims.md` — reusable confirmed factual claims for signal-first resume plans.
-- `candidate/evidence/development-backlog.md` — learning and proof-of-work backlog for repeated gaps.
+- `candidate/evidence/backlog.md` — learning, POC, and proof-of-work backlog for repeated gaps.
 - `config/session-reports.md` — Session Report format, paths, and lifecycle.
 - `strategy/search-profiles/*.md` — named profiles with fit/reject/priority rules.
 
@@ -65,6 +65,7 @@ Search-specific targets, fit signals, reject rules, priority rules, application 
 - `job-tracker:tailor` — create or update company-specific Markdown CV.
 - `job-tracker:fit` — score vacancy suitability and priority via subagent when supported, then persist Fit in the tracker.
 - `job-tracker:match` — propose, apply, promote, and check signal-first CV improvements without inventing experience.
+- `job-tracker:gap` — turn absent or uncertain requirements into a learning plan, safe POC, evidence checklist, and truthful interview framing.
 - `job-tracker:stories` — maintain and map factual STAR stories for interview preparation.
 - `job-tracker:pdf` — export Markdown CV/cover letter to PDF.
 - `job-tracker:apply` — scout, prepare, fill, and optionally submit an ATS application after explicit user confirmation.

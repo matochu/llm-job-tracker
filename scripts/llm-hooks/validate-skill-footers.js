@@ -23,6 +23,7 @@ const expectedSkillNames = new Map(Object.entries({
   'pdf': 'job-tracker:pdf',
   'import': 'job-tracker:import',
   'match': 'job-tracker:match',
+  'gap': 'job-tracker:gap',
 }));
 
 function main() {

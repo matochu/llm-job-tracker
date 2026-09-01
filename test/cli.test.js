@@ -38,6 +38,7 @@ test('scaffolds a workspace without install', () => {
   assert.equal(existsSync(join(target, 'config', 'settings.md')), true);
   assert.equal(existsSync(join(target, 'candidate', 'candidate.md')), true);
   assert.equal(existsSync(join(target, 'candidate', 'cv', 'cv-base.md')), true);
+  assert.equal(existsSync(join(target, 'candidate', 'evidence', 'backlog.md')), true);
   assert.equal(existsSync(join(target, 'strategy', 'search-profiles', 'default.md')), true);
   assert.equal(existsSync(join(target, 'data', 'tracker.md')), true);
   assert.equal(existsSync(join(target, 'skills', 'setup', 'SKILL.md')), true);
@@ -229,6 +230,20 @@ test('update overwrites installed version', () => {
   const written = readFileSync(join(target, 'config', '.installed-version'), 'utf8');
   assert.notEqual(written, '0.0.1');
   assert.match(written, /^\d+\.\d+\.\d+$/);
+});
+
+test('update seeds the new evidence backlog when it is missing', () => {
+  const parent = makeTempDir();
+  const target = join(parent, 'workspace');
+  const scaffold = runCli([target, '--no-install']);
+  assert.equal(scaffold.status, 0, scaffold.stderr);
+
+  rmSync(join(target, 'candidate', 'evidence', 'backlog.md'));
+  const result = runCli(['update', target, '--no-install']);
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(existsSync(join(target, 'candidate', 'evidence', 'backlog.md')), true);
+  assert.match(readFileSync(join(target, 'candidate', 'evidence', 'backlog.md'), 'utf8'), /Gap \/ why it matters/);
 });
 
 test('update dry-run does not overwrite installed version', () => {

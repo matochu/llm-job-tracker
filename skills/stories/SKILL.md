@@ -17,7 +17,8 @@ Before starting, read:
 5. `config/paths.md`
 6. `strategy/criteria.md`
 7. `candidate/stories.md`
-8. `config/next-actions.md`
+8. `candidate/evidence/backlog.md`
+9. `config/next-actions.md`
 
 If the request names a company, also read the matching tracker row and `data/companies/[slug]/prep-notes.md` when present. If a company CV exists, read `data/companies/[slug]/resume.md` only when story matching needs CV evidence.
 
@@ -59,7 +60,7 @@ Do not duplicate full stories into company prep notes unless the user asks for a
    - ready and directly reusable
    - usable with caveats
    - missing or needing user confirmation
-4. For missing coverage, propose concise story prompts for the user instead of fabricating content.
+4. For missing coverage, propose concise story prompts for the user instead of fabricating content. If the gap is a learnable requirement rather than a missing past story, link the relevant backlog item or propose `job-tracker:gap plan`.
 5. When adding a story:
    - assign the next unused `S###` ID
    - add one row to `## Story Index`
@@ -89,7 +90,7 @@ When mapping stories to a role or interview question, use this fit scale:
 - `Gap`: no existing story covers the competency.
 
 For `Workable` or `Stretch`, include one line of framing guidance.
-For `Gap`, ask a concrete user question to collect a real story.
+For `Gap`, ask a concrete user question to collect a real story, and when useful provide a truthful bridge answer: what is absent, which adjacent experience transfers, and what the candidate is doing to close the gap. Never turn the bridge answer into a past-experience claim.
 
 ## Output
 

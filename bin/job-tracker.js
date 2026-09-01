@@ -66,6 +66,7 @@ const managedEntries = [
 // Files seeded on init and on update only when missing; never overwritten.
 const seedIfMissingEntries = [
   'candidate/application-answers.md',
+  'candidate/evidence/backlog.md',
   'config/source-registry.md',
 ];
 
@@ -191,7 +192,7 @@ function copyScripts(target, force, dryRun = false, excluded = excludedScriptEnt
     if (excluded.has(scriptEntry)) continue;
     const from = resolve(src, scriptEntry);
     const to = resolve(dest, scriptEntry);
-    if (dryRun) console.log(`update ${resolve('scripts', scriptEntry)}`);
+    if (dryRun) console.log(`update scripts/${scriptEntry}`);
     else copyEntry(from, to, force);
   }
 }

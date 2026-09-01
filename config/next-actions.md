@@ -94,6 +94,7 @@ These are preferred hints, not a fixed menu. The agent may create other shortcut
 | `d` | draft | Prepare and save manual message drafts with `job-tracker:draft [company]` |
 | `c` | tailor | Run `job-tracker:tailor [company]` |
 | `e` | match | Propose, apply, or check evidence-based CV improvements with `job-tracker:match` |
+| `g` | gap | Build or update a learning/POC plan with `job-tracker:gap` |
 | `p` | pdf | Run `job-tracker:pdf [resume.md]` |
 | `f` | fit | Run `job-tracker:fit [company-or-vacancy]` and persist Fit |
 | `y` | stories | Run `job-tracker:stories [company-or-topic]` |
@@ -230,6 +231,17 @@ Use:
 - `check` to audit ATS extraction, signal coverage, and unsupported claims.
 
 Do not mirror every vacancy sentence in the CV. Baseline details are usually compressed or omitted unless central to the role.
+
+When a material requirement is absent, offer `job-tracker:gap plan` as a concrete learning, proof-of-work, and interview-preparation path. Do not stop at a generic fabrication refusal.
+
+### job-tracker:gap
+
+Use:
+
+- `plan` to turn a vacancy or topic gap into a backlog item with a safe proof-of-work, evidence checklist, CV eligibility, and truthful interview framing.
+- `update` to record candidate-confirmed progress or evidence without upgrading it to employment experience.
+- `verify` to review whether the artifact supports the proposed personal-project wording.
+- `promote` only after explicit candidate confirmation of the completed artifact and wording; promote it as a personal project or reusable evidence, never as past employment.
 
 ### job-tracker:fit
 

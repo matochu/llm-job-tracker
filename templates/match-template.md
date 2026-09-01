@@ -39,5 +39,5 @@ Status: proposed
 |---|---|---|---|---|---|
 
 ## Development Backlog
-| Item | Why it matters | Safe proof-of-work | Status |
-|---|---|---|---|
+| Item | Gap / why it matters | Safe proof-of-work | Evidence to collect | Interview framing | CV eligibility | Status |
+|---|---|---|---|---|---|---|

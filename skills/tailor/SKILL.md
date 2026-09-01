@@ -20,6 +20,7 @@ Before starting, read:
 8. `config/next-actions.md`
 
 Also read `data/companies/[slug]/prep-notes.md` and `data/companies/[slug]/match.md` when available.
+Read `candidate/evidence/backlog.md` when available. Use only `Evidence ready` or `User confirmed` items whose CV eligibility explicitly allows `Personal Project`; never surface `Planned` or `In progress` items as experience.
 
 ## Profile Resolution
 

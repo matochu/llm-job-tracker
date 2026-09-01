@@ -26,6 +26,8 @@ test('npm tarball contains all CLI entry-point dependencies', () => {
     assert.ok(existsSync(join(pkg, 'scripts', 'ats', 'index.js')), 'scripts/ats/index.js missing from tarball');
     assert.ok(existsSync(join(pkg, 'scripts', 'tracker', 'index.js')), 'scripts/tracker/index.js missing from tarball');
     assert.ok(existsSync(join(pkg, 'scripts', 'workspace', 'check.js')), 'scripts/workspace/check.js missing from tarball');
+    assert.ok(existsSync(join(pkg, 'skills', 'gap', 'SKILL.md')), 'skills/gap/SKILL.md missing from tarball');
+    assert.ok(existsSync(join(pkg, 'candidate', 'evidence', 'backlog.md')), 'candidate/evidence/backlog.md missing from tarball');
     assert.ok(existsSync(join(pkg, 'scripts', 'publish', 'check-public.js')), 'scripts/publish/check-public.js missing from tarball');
     assert.ok(existsSync(join(pkg, 'scripts', 'deps', 'check.js')), 'scripts/deps/check.js missing from tarball');
 

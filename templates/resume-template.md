@@ -11,7 +11,7 @@
 ## Source
 
 - Base CV: `candidate/cv/cv-base.md`
-- Supporting evidence backlog:
+- Supporting evidence backlog: `candidate/evidence/backlog.md`
 - Prep notes: `data/companies/[slug]/prep-notes.md`
 
 ## Tailoring Plan

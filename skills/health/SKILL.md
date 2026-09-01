@@ -66,6 +66,9 @@ For each file in the seed list below, check existence in the workspace; if missi
 - `candidate/application-answers.md`
   - **Plugin mode:** copy from `$CLAUDE_PLUGIN_ROOT/candidate/application-answers.md`.
   - **Workspace mode:** the CLI already seeds this on init and update. If somehow missing, it should be present in the local `migrations/` or `candidate/` managed copy.
+- `candidate/evidence/backlog.md`
+  - **Plugin mode:** copy from `$CLAUDE_PLUGIN_ROOT/candidate/evidence/backlog.md`.
+  - **Workspace mode:** the CLI seeds this on init and update. If somehow missing, it should be present in the local `candidate/` managed copy.
 
 Never overwrite an existing file. Report each seeded file as `info` in the issue table.
 

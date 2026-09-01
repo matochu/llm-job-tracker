@@ -239,11 +239,12 @@ PDF export uses `scripts/generate_pdf.py`. The generator looks for `weasyprint` 
 4. `job-tracker:draft [Company]` prepares manual recruiter, engineering, founder, or referral message drafts in prep notes. It never sends them.
 5. `job-tracker:fit [Company-or-vacancy]` scores vacancy suitability, hard gates, priority, and records Fit in the tracker.
 6. `job-tracker:match propose [Company-or-vacancy]` scores CV Match and proposes safe evidence-first CV improvements.
-7. After approval, `job-tracker:match apply [Company]` calls `job-tracker:tailor` to update `data/companies/[company]/resume.md`, then `job-tracker:match check` verifies it.
-8. `job-tracker:stories [Company]` maps factual interview stories to the role when interview preparation needs coverage.
-9. `job-tracker:pdf data/companies/[company]/resume.md` generates the recruiter-ready PDF.
-10. `job-tracker:apply [Company|application-url]` scouts/fills an ATS form and submits only after explicit user confirmation.
-11. Update `data/tracker.md` after outreach, application, replies, interviews, closures, or deferrals. Agents should prefer `node scripts/tracker.js` for row updates instead of manual Markdown table surgery.
+7. If a core requirement is missing, `job-tracker:gap plan [Company-or-topic]` creates a factual learning/POC plan, evidence checklist, and interview answer without adding unsupported employment claims.
+8. After approval, `job-tracker:match apply [Company]` calls `job-tracker:tailor` to update `data/companies/[company]/resume.md`, then `job-tracker:match check` verifies it.
+9. `job-tracker:stories [Company]` maps factual interview stories to the role when interview preparation needs coverage.
+10. `job-tracker:pdf data/companies/[company]/resume.md` generates the recruiter-ready PDF.
+11. `job-tracker:apply [Company|application-url]` scouts/fills an ATS form and submits only after explicit user confirmation.
+12. Update `data/tracker.md` after outreach, application, replies, interviews, closures, or deferrals. Agents should prefer `node scripts/tracker.js` for row updates instead of manual Markdown table surgery.
 
 During `job-tracker:run`, child-skill results are internal progress, not user-facing stop points. `job-tracker:run` should continue through its plan until the final summary or a hard blocker. It must not report `done` while selected leads remain in the internal queue, background subagents are running, or skipped selected leads lack tracker-recorded real reasons. If a turn must end while the run can continue automatically, it should return the `paused-resumable` state with the single `Continue Run` next action.
 
@@ -343,6 +344,7 @@ Use `job-tracker:action` commands to run skills:
 | `job-tracker:tailor Company`       | create or update a company-specific Markdown CV from approved Match proposals               |
 | `job-tracker:fit Company-or-vacancy` | score vacancy suitability and persist Fit/priority in the tracker                    |
 | `job-tracker:match propose Company-or-vacancy` | score CV Match and propose evidence-first CV improvements                  |
+| `job-tracker:gap plan Company-or-topic` | turn a missing requirement into a learning/POC plan, evidence checklist, and interview framing |
 | `job-tracker:stories [Company]`     | map or maintain factual STAR stories for interview preparation                              |
 | `job-tracker:pdf resume.md`         | export a Markdown CV or cover letter to PDF using the configured generator                  |
 | `job-tracker:apply Company\|url`    | scout, prepare, fill, and optionally submit an ATS application after explicit confirmation  |
@@ -384,6 +386,7 @@ Do not pass profile slugs to other job commands. Two exceptions may switch the a
 - `style/cv-style.md` — CV house style and review rules.
 - `candidate/stories.md` — factual STAR story bank for interview preparation.
 - `candidate/application-answers.md` — profile-aware reusable answers for ATS forms and outreach.
+- `candidate/evidence/backlog.md` — learning, POC, and proof-of-work backlog for closing evidence gaps.
 - `config/next-actions.md` — dynamic next-action shortcut rules.
 - `strategy/search-profiles/*.md` — named profiles with search-specific fit/reject/priority rules.
 
@@ -409,6 +412,8 @@ All configured paths are relative to the repository root.
 ├── candidate/
 │   ├── candidate.md
 │   ├── stories.md
+│   ├── evidence/
+│   │   └── backlog.md
 │   └── cv/
 │       └── cv-base.md
 ├── strategy/
