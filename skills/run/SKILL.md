@@ -20,6 +20,7 @@ Before starting, read:
 8. `config/tracker-schema.md`
 9. `config/next-actions.md`
 10. `config/session-reports.md`
+11. `strategy/application-routes.md`
 
 Also get the current date and timezone from the execution environment or system context before creating Session Reports or updating tracker dates.
 
@@ -317,9 +318,11 @@ Do not pause for fit risks, stack gaps, missing nice-to-have keywords, weak cont
 6. For each selected company:
    - run `job-tracker:company [company]`
    - update `data/tracker.md` after company research: active/monitoring/archive, verified date, prep status, role status
-   - if useful contacts exist, run `job-tracker:draft [company]` so `### Manual Message Drafts` is prepared in prep notes
-   - update `data/tracker.md` or prep notes after outreach draft preparation: mark manual drafts prepared, not sent
    - run `job-tracker:fit [company-or-vacancy]`; `job-tracker:fit` must use subagent execution when supported, calculate Fit only, and persist Fit/priority/date in the tracker
+   - read the resulting `Application Plan` and follow its cheapest next action
+   - for `Referral first`, `Contact first`, or `Email first`, run `job-tracker:draft [company]` so the manual draft is prepared in prep notes; mark it prepared, not sent
+   - for `Clarify first` or `Verify first`, resolve that prerequisite before CV or ATS work
+   - for `Direct ATS`, or after a contact route permits direct application, resolve the company's official careers page and Apply endpoint first; then continue with Match/tailor/PDF/apply as allowed
    - when CV maximisation is requested or the role passes the Fit decision, run `job-tracker:match propose [company-or-vacancy]`; never auto-apply or auto-promote the review
    - when Match proposes CV edits, mark the role as awaiting explicit approval; do not run `tailor`, Match check, or PDF work for that role until approval arrives. Continue with other selected roles.
    - after explicit approval, run `job-tracker:match apply [company]`; it calls `job-tracker:tailor` with the approved proposals, then run `job-tracker:match check [resume.md] [vacancy]`

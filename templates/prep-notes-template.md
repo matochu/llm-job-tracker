@@ -15,6 +15,18 @@
 - Risks / caveats:
 - Values / culture notes:
 
+## Application Plan
+
+- **Route:** Referral first / Contact first / Email first / Direct ATS / Clarify first / Verify first / Defer
+- **Target:** [role](official-link)
+- **Apply endpoint:** company form or ATS URL reached from the company's official Apply flow
+- **Why:**
+- **Contact / channel:**
+- **Prerequisite:**
+- **Next action:**
+- **Fallback:**
+- **Avoid for now:**
+
 ## People / Referrals
 
 | Name | Current role | Company | Location | LinkedIn | Degree / mutuals | Source + verified | Priority |

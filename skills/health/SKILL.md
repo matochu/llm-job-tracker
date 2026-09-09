@@ -70,6 +70,10 @@ For each file in the seed list below, check existence in the workspace; if missi
   - **Plugin mode:** copy from `$CLAUDE_PLUGIN_ROOT/candidate/evidence/backlog.md`.
   - **Workspace mode:** the CLI seeds this on init and update. If somehow missing, it should be present in the local `candidate/` managed copy.
 
+- `strategy/application-routes.md`
+  - **Plugin mode:** copy from `$CLAUDE_PLUGIN_ROOT/strategy/application-routes.md`.
+  - **Workspace mode:** the CLI seeds this on init and update. If somehow missing, it should be present in the local `strategy/` managed copy.
+
 Never overwrite an existing file. Report each seeded file as `info` in the issue table.
 
 Distinguish skip reasons:
@@ -119,6 +123,10 @@ Check for:
 - tracker rows with no expected company artifacts when status says prep/CV/PDF is ready
 - `data/companies/*/prep-notes.md` missing when company artifacts exist
 - manual draft status claims without `### Manual Message Drafts`
+- `data/companies/*/application-form-*.md` with unfilled `Value` cells, which means `job-tracker:draft` has not prepared that vacancy yet
+- application form files with unresolved `## Needs User Input` entries, which block `job-tracker:apply`
+- application form files whose company has no tracker row, or whose `[role-slug]` matches no known role
+- application form files naming an upload that does not exist in `data/companies/[slug]/`
 - `resume.md` without expected PDF, or PDF without `resume.md`
 - empty base CV or company CV files
 - active/listed profiles without profile files

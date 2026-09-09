@@ -1,10 +1,10 @@
 ---
 name: job-tracker:draft
-description: "Prepares recruiter, engineering-manager, founder, or referral manual message drafts in company prep notes. The user writes/sends them manually outside the skill."
+description: "Prepares recruiter, engineering-manager, founder, or referral manual message drafts in company prep notes, and prepares application form answers in the vacancy application form file. The user reviews and sends them manually outside the skill."
 argument-hint: "<company-slug-or-name> [contact-name-or-role]"
 ---
 
-Prepare manual message drafts. This skill never sends messages, connection requests, emails, LinkedIn messages, or applications. The user is the only one who writes/sends messages.
+Prepare manual message drafts and application form answers. This skill never sends messages, connection requests, emails, LinkedIn messages, or applications, and never enters a value into a live form. The user is the only one who writes/sends messages; prepared form answers exist as a local document for the user to review before `job-tracker:apply` is run.
 
 ## Load Config
 
@@ -18,6 +18,7 @@ Before starting, read:
 6. `config/paths.md`
 7. `style/outreach-style.md`
 8. `config/next-actions.md`
+9. `strategy/application-routes.md`
 
 ## Profile Resolution
 
@@ -27,7 +28,7 @@ Follow `config/profile-resolution.md`.
 
 1. Resolve the company slug/name.
 2. Read `data/companies/[slug]/prep-notes.md`.
-3. Identify the target role, strongest contacts, mutual connections, application strategy, and resolved profile positioning angle. Where available, reuse standing phrasing from `candidate/application-answers.md` (filtered by resolved profile: `Profile == resolved` or `all`, specific wins) for elements like short bio or positioning statement. Company-specific content ("why this company", role-specific framing) is always generated fresh.
+3. Identify the target role, strongest contacts, existing `Application Plan`, mutual connections, application strategy, and resolved profile positioning angle. Follow the selected route; do not invent a stronger relationship or bypass its prerequisite. Where available, reuse standing phrasing from `candidate/application-answers.md` (filtered by resolved profile: `Profile == resolved` or `all`, specific wins) for elements like short bio or positioning statement. Company-specific content ("why this company", role-specific framing) is always generated fresh.
 3a. Check `prep-notes.md`, `candidate/` files, and the current conversation for a confirmed personal-motivation fact (real product use, specific known company detail, genuine stated interest). Use it as the message opener only when confirmed this way. If none is found, skip the motivation opener and open from the ask instead — do not invent one.
 4. For every variant, record a short non-message `Opener basis` note: the confirmed fact and source, or `none — opened from the ask`. This is an audit aid, not text to send.
 5. Route the ask by relationship strength: recruiter and cold hiring-manager/VP messages ask only for process direction; employee contacts ask for team context first; a confirmed warm referrer may receive one soft direct referral ask. Use a VP only when they are tied to the role/team or are a warm contact.
@@ -39,13 +40,24 @@ Follow `config/profile-resolution.md`.
    - founder / leadership, when appropriate
 8. Use the configured document language and outreach tone.
 9. Add or update the configured manual-message-drafts section in prep notes. Prefer `### Manual Message Drafts` for new files; preserve an existing localized heading if the file already uses one.
+9a. Prepare application form answers for every `data/companies/[slug]/application-form-*.md` file that has unfilled fields. This is the same kind of work as a message draft: text prepared locally for the user to review, never entered into a form and never submitted.
+   - Fill `Value` and `Source` for each field, and set `Prepared` in `## Form Snapshot` to the current date.
+   - `candidate` — the fact comes from `candidate/candidate.md` (name, contacts, links, location).
+   - `answers-bank` — the answer comes from `candidate/application-answers.md`, filtered by the resolved profile (`Profile == resolved` or `all`; a profile-specific row wins). Match on `Field key` where present, on the field label otherwise.
+   - `generated` — company- or role-specific content such as "why this company" or role-specific framing, written fresh from prep notes and the vacancy, consistent with `candidate/candidate.md`.
+   - `upload` — a file from `data/companies/[slug]/`; record it in `## Uploads`. If the expected CV or PDF does not exist yet, say so instead of naming a file that is not there.
+   - `skip` — optional EEO / voluntary self-identification fields, with `Decline to self-identify` as the value where the form offers it.
+   - `NEEDS INPUT` — anything that cannot be derived without the user, including unresolved salary, visa, relocation, or availability specifics. Restate each one as an exact question under `## Needs User Input`.
+   - Never invent experience, metrics, dates, authorization status, or availability to avoid a `NEEDS INPUT`. An unanswered field is the correct outcome when the fact does not exist in candidate files.
+   - Preserve any value the user already edited by hand; refresh only empty fields unless the user asks for a rewrite.
+   - Skip silently when the company has no application form file — that is `job-tracker:company`'s step, not this one.
 10. Treat the prep-notes update as the primary deliverable. Do not only print messages in chat when a prep-notes file exists.
 11. Do not send messages, click send buttons, submit applications, or create connection requests.
 12. Do not mark outreach as sent unless the user explicitly says they sent it outside the tool and asks to update status.
 
 ## Enforcement
 
-This skill is the required path for producing or updating `### Manual Message Drafts`.
+This skill is the required path for producing or updating `### Manual Message Drafts`, and for filling `Value` / `Source` in `data/companies/[slug]/application-form-*.md`.
 
 Do not bypass `job-tracker:draft` by writing manual message drafts directly from `job-tracker:company`, `job-tracker:run`, or general context. Having contacts or draft text already in context is not a valid reason to skip this skill.
 
@@ -69,6 +81,8 @@ Active profile: ai
 Reply in the configured assistant language and include:
 
 - prep-notes path and manual-message-drafts section updated
+- application form files prepared, with filled-field and `NEEDS INPUT` counts per vacancy
+- the exact questions from `## Needs User Input`, so the user can answer them without opening the file
 - best first contact
 - missing info the user may need before manually writing/sending
 - manual user actions, when relevant, without shortcut letters

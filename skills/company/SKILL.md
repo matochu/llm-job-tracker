@@ -21,6 +21,7 @@ Before starting, read:
 9. `config/next-actions.md`
 10. `config/source-registry.md`
 11. `config/browser-patterns.md`
+12. `strategy/application-routes.md`
 
 ## Profile Resolution
 
@@ -46,6 +47,18 @@ Follow `config/profile-resolution.md`.
    - Glassdoor or reputation signal if available
 6. Extract tech stack from job descriptions, company docs, engineer profiles, or public sources.
 7. Create or update `data/companies/[slug]/prep-notes.md`.
+   - Read `strategy/application-routes.md` and add or refresh a short `## Application Plan` for each target role.
+   - Keep the plan role-specific and include the official role link, route, reason, prerequisite, one next action, fallback, and any premature action to avoid.
+   - If Fit or a hard-gate decision is not available yet, use `Route: pending Fit` and make `job-tracker:fit` the next action instead of guessing.
+7a. Scout the application form for each target role whose `Apply endpoint` was resolved, and record its structure in `data/companies/[slug]/application-form-[role-slug].md` using `templates/application-form-template.md`.
+   - One file per vacancy, not per company. Derive `[role-slug]` from the role title (lowercase, hyphenated, e.g. `senior-frontend-engineer`). Two roles at the same company get two files.
+   - Open the `Apply endpoint` with browser MCP and follow `config/browser-patterns.md`. If the form needs login, open it and wait for the user to authenticate manually; do not create an account.
+   - Record every visible field: personal/contact, resume/CV upload, cover letter, work authorization and visa questions, salary expectations, custom screening questions, EEO / voluntary disclosure, and required checkboxes or acknowledgements.
+   - Leave `Value` and `Source` empty. This step captures structure only; `job-tracker:draft` prepares the answers.
+   - Fill the `## Form Snapshot` header, including the scout date and resolved profile, and note anything unreadable in `## Notes`.
+   - Never type into a field, upload a file, advance a wizard step, or click submit/apply. Reading the form is the whole scope.
+   - Skip this step, with a one-line reason in the output, when the route is `Defer`, when no `Apply endpoint` is resolved yet, or when the form cannot be reached without an account.
+   - If the file already exists, refresh the `## Fields` table and snapshot date but preserve any `Value`, `Source`, and `## Needs User Input` content already prepared, unless the live form no longer has that field.
 8. Update tracker if the company should move from Raw Pipeline to active pipeline, monitoring, or archive.
 9. If useful recruiter, engineering, founder, or referral contacts were found, run `job-tracker:draft [company]` after prep notes are saved so manual message drafts are prepared in the same prep-notes file.
    - `job-tracker:draft` must only prepare drafts and update `### Manual Message Drafts`.
@@ -126,5 +139,6 @@ Reply in the configured assistant language and include:
 - relevant active roles
 - best contacts
 - tracker/prep-notes changes
+- application form files scouted, with field count per vacancy, or the reason each was skipped
 - whether manual message drafts were prepared via `job-tracker:draft`
 - footer with `Active profile: <slug>` and context-specific `job-tracker:action` next actions using `config/next-actions.md`

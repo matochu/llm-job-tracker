@@ -61,6 +61,7 @@ const managedEntries = [
   'config/next-actions.md',
   'config/profile-resolution.md',
   'config/session-reports.md',
+  'strategy/application-routes.md',
 ];
 
 // Files seeded on init and on update only when missing; never overwritten.

@@ -18,6 +18,7 @@ Before starting, read:
 6. `strategy/criteria.md`
 7. `config/tracker-schema.md`
 8. `config/next-actions.md`
+9. `strategy/application-routes.md`
 
 ## Profile Resolution
 
@@ -49,7 +50,7 @@ Do not generate ad hoc `for company in ...; do ...; done` shell loops for status
 4. Classify items against tracker state and resolved profile priorities:
    - CV/PDF prepared and awaiting user action
    - needs company research
-   - needs outreach
+   - needs outreach or another Application Plan prerequisite
    - needs tailored CV
    - needs PDF export
    - needs verification
@@ -87,6 +88,7 @@ After the board:
 - top priorities (max 5, with the single most important next action each)
 - stale/blocked items with concrete reason
 - ready-to-act items (CV done, research done, just needs send/apply)
+- show the saved Application Plan route and next action when prep notes contain it
 - manual user actions when relevant, without shortcut letters
 
 ### Footer

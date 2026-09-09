@@ -9,9 +9,9 @@ path registry; skills embed literal paths but must match the values listed here.
 
 - **Config (`config/`):** `config/settings.md`, `config/paths.md`, `config/language.md`, `config/next-actions.md`, `config/agent-instructions.md`, `config/tracker-schema.md`, `config/session-reports.md`, `config/source-registry.md`, `config/browser-patterns.md`, `config/profile-resolution.md`
 - **Candidate (`candidate/`):** `candidate/candidate.md`, `candidate/stories.md`, `candidate/application-answers.md`, `candidate/evidence/claims.md`, `candidate/evidence/backlog.md`, base CVs under `candidate/cv/`
-- **Strategy (`strategy/`):** `strategy/search-profiles/*.md`, `strategy/sources.md`, `strategy/criteria.md`
+- **Strategy (`strategy/`):** `strategy/search-profiles/*.md`, `strategy/sources.md`, `strategy/criteria.md`, `strategy/application-routes.md`
 - **Style (`style/`):** `style/cv-style.md`, `style/outreach-style.md`
-- **Templates (`templates/`):** `templates/resume-template.md`, `templates/match-template.md`, `templates/prep-notes-template.md`, `templates/pr-backlog-template.md`
+- **Templates (`templates/`):** `templates/resume-template.md`, `templates/match-template.md`, `templates/prep-notes-template.md`, `templates/application-form-template.md`, `templates/pr-backlog-template.md`
 - **Data / runtime (`data/`):** `data/tracker.md`, `data/companies/`
 
 ## Runtime Artifacts
@@ -21,6 +21,7 @@ path registry; skills embed literal paths but must match the values listed here.
 - **Company prep notes:** `data/companies/[slug]/prep-notes.md`
 - **Company CV:** `data/companies/[slug]/resume.md`
 - **Company match review:** `data/companies/[slug]/match.md`
+- **Vacancy application form:** `data/companies/[slug]/application-form-[role-slug].md` — one file per vacancy, not per company. `[role-slug]` is the role title lowercased and hyphenated, e.g. `application-form-senior-frontend-engineer.md`. Structure is scouted by `job-tracker:company`, values are prepared by `job-tracker:draft`, and `job-tracker:apply` reads it instead of re-scanning the live form.
 - **Base CV:** `candidate/cv/cv-base.md`
 - **Story bank:** `candidate/stories.md`
 - **Application answer bank:** `candidate/application-answers.md`
@@ -28,6 +29,7 @@ path registry; skills embed literal paths but must match the values listed here.
 - **Development backlog:** `candidate/evidence/backlog.md`
 - **Templates directory:** `templates/`
 - **Resume template reference:** `templates/resume-template.md`
+- **Application form template:** `templates/application-form-template.md`
 - **PDF generator:** `scripts/generate_pdf.py`
 - **PDF CSS:** `scripts/cv.css`
 - **Session reports:** `.sessions/reports/[id].<skill>.md`

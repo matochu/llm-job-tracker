@@ -22,10 +22,11 @@ Before starting, read:
 10. `config/next-actions.md`
 11. `config/source-registry.md`
 12. `config/browser-patterns.md`
+13. `strategy/application-routes.md`
 
 Also get the current date and timezone from the execution environment or system context before recording application, draft-state, or tracker update dates.
 
-If the request names a tracked company, also read the matching tracker row, `data/companies/[slug]/prep-notes.md`, `data/companies/[slug]/resume.md`, and existing PDF outputs when present.
+If the request names a tracked company, also read the matching tracker row, `data/companies/[slug]/prep-notes.md`, `data/companies/[slug]/application-form-[role-slug].md`, `data/companies/[slug]/resume.md`, and existing PDF outputs when present.
 
 ## Profile Resolution
 
@@ -66,13 +67,19 @@ Do not submit LinkedIn connection requests, LinkedIn messages, emails, or referr
 
 1. Resolve the target:
    - company name from tracker/prep notes
-   - direct application URL
+   - official company careers page and exact role page
+   - direct application URL, if the company's `Apply` flow points to one
    - current browser tab if the user explicitly asks to use it
 2. Verify prerequisites:
+   - read the vacancy's `Application Plan` when prep notes exist
+   - if the plan is `Verify first`, `Clarify first`, `Referral first`, `Contact first`, `Email first`, or `Defer`, stop before opening an ATS route unless the user explicitly overrides the plan
+   - resolve the official application source: open the company careers page first, find the exact role, and follow its `Apply` link
+   - prefer a company-hosted form; use an ATS only when the company page links to, embeds, or clearly delegates the application to that ATS
+   - if the company page and tracker/ATS point to different requisitions or disagree about status, stop and reconcile them before opening a form
    - tailored CV exists or queue `job-tracker:tailor`
    - PDF exists or queue `job-tracker:pdf`
    - fit review exists or recommend `job-tracker:fit` when needed
-3. Open the application form with browser MCP.
+3. Open the resolved company form or company-linked ATS form with browser MCP. Do not submit the same role through both endpoints.
 4. Identify ATS or form type:
    - Ashby
    - Greenhouse
@@ -80,17 +87,15 @@ Do not submit LinkedIn connection requests, LinkedIn messages, emails, or referr
    - Workday
    - LinkedIn Easy Apply
    - other/unknown
-5. Scout all visible fields before filling:
-   - personal/contact fields
-   - resume/CV upload fields
-   - cover letter fields
-   - work authorization / visa questions
-   - salary expectations
-   - custom screening questions
-   - EEO / voluntary disclosure fields
-   - required checkboxes or acknowledgements
+5. Establish the field list. Prefer the prepared document over a fresh scan:
+   - If `data/companies/[slug]/application-form-[role-slug].md` exists for this vacancy, read it and reconcile it against the live form: confirm every recorded field is still present, and capture fields the live form has but the file does not.
+   - If the live form no longer matches the file (fields added, removed, or renamed), report the differences and treat the live form as authoritative. Do not silently apply a stale answer to a changed question.
+   - If the file has unresolved `## Needs User Input` entries, ask those questions before filling anything.
+   - If no such file exists, scan the live form directly and say so in the output; the prepared-document path is preferred but not required.
+   - Either way the field list must cover: personal/contact fields, resume/CV upload fields, cover letter fields, work authorization / visa questions, salary expectations, custom screening questions, EEO / voluntary disclosure fields, and required checkboxes or acknowledgements.
 6. Build a proposed application plan:
-   - fields to fill from `candidate/candidate.md` (source of truth for all facts)
+   - reviewed values from the prepared application form file, when one exists — these were already prepared by `job-tracker:draft` and reviewed by the user, so use them as-is rather than regenerating them
+   - fields with no prepared value, filled from `candidate/candidate.md` (source of truth for all facts)
    - standard fields and reusable question answers from `candidate/application-answers.md`, filtered by the resolved profile: use rows where `Profile` equals the resolved profile or `all`; profile-specific rows override `all` rows for the same field
    - files to upload from `data/companies/[slug]/`
    - proposed answers to custom questions (company-specific questions such as "why this company" are generated fresh, not sourced from the bank)
@@ -130,8 +135,9 @@ Use these as heuristics, not hardcoded assumptions:
 Reply in the configured assistant language and include:
 
 - application target and resolved profile
-- prerequisite status: CV, PDF, fit review, form access
-- form fields found
+- prerequisite status: CV, PDF, fit review, form access, prepared application form file
+- form fields found, and whether they came from the prepared file or a live scan
+- differences between the prepared file and the live form, if any
 - proposed answers and file uploads
 - fields needing user input
 - fill status: not filled / filled / blocked

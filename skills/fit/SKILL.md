@@ -20,6 +20,7 @@ Before starting, read:
 6. `strategy/criteria.md` (especially `## Fit (/100)`, `## Hard Gates`, and `## Fit Score Bands`)
 7. `config/tracker-schema.md`
 8. `config/next-actions.md`
+9. `strategy/application-routes.md`
 
 Optionally, if the vacancy is already tracked, also read:
 - the matching row in `data/tracker.md` (for resolved profile, status, and company context)
@@ -82,13 +83,15 @@ If this skill is called by `job-tracker:run`, its output is an internal Fit resu
    - If Hard Gate is UNRESOLVED, keep the band verdict but change the recommendation to "clarify \<constraint\> first."
    - Set Priority from the shared Fit bands and Hard Gate state. Use referral, competition, deadline, and tailoring effort only for the recommendation route.
 6. Investigate an Unknown only when it can change a Hard Gate or the apply/skip decision. Check the official vacancy or ATS page and saved company research; if still unresolved, record one clarification question.
-7. Persist the result when a matching tracker row exists:
+7. Choose the application route from `strategy/application-routes.md` after Fit and Hard Gates are resolved. Treat referral/contact availability and diligence only as route inputs, not as Fit points.
+8. Persist the result when a matching tracker row exists:
    - use `node scripts/tracker.js set-field --field Fit --value "<score>/100" --date <today>`
    - use `node scripts/tracker.js set-field --field Priority --value "<P1|P2|P3>" --date <today>` when the table has a Priority column
    - use `set-field` for `Notes`, `Detail`, or `Next` only when that column exists; preserve the lifecycle `Status` cell and keep Fit narrative in review metadata
    - keep the persisted summary short: hard-gate state, top risk, and next action
    Persist only an existing unique tracker row. If none exists, report `Tracker persistence: skipped — no unique tracked vacancy`.
-8. If CV alignment work is useful, queue `job-tracker:match propose [company-or-vacancy]` as the next internal step.
+9. If matching prep notes exist, update only the `Application Plan` block with the route, reason, prerequisite, next action, fallback, and avoid-for-now guidance. Preserve company research and user notes.
+10. If CV alignment work is useful, queue `job-tracker:match propose [company-or-vacancy]` only when the selected route permits CV work.
 
 ## Output
 
@@ -128,6 +131,15 @@ Reply in the configured assistant language using this structure:
 ## Recommendation
 
 - [apply now | run Match first | get referral first | clarify \<constraint\> first | research first | defer | skip]
+
+## Application Route
+
+- **Route:** [Referral first | Contact first | Email first | Direct ATS | Clarify first | Verify first | Defer]
+- **Why:** ...
+- **Prerequisite:** ...
+- **Next action:** ...
+- **Fallback:** ...
+- **Avoid for now:** ...
 
 ## Risks
 

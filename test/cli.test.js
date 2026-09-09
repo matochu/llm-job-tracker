@@ -246,6 +246,34 @@ test('update seeds the new evidence backlog when it is missing', () => {
   assert.match(readFileSync(join(target, 'candidate', 'evidence', 'backlog.md'), 'utf8'), /Gap \/ why it matters/);
 });
 
+test('update seeds the application route playbook when it is missing', () => {
+  const parent = makeTempDir();
+  const target = join(parent, 'workspace');
+  const scaffold = runCli([target, '--no-install']);
+  assert.equal(scaffold.status, 0, scaffold.stderr);
+
+  rmSync(join(target, 'strategy', 'application-routes.md'));
+  const result = runCli(['update', target, '--no-install']);
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(existsSync(join(target, 'strategy', 'application-routes.md')), true);
+  assert.match(readFileSync(join(target, 'strategy', 'application-routes.md'), 'utf8'), /Application Plan Shape/);
+});
+
+test('update refreshes the managed application route playbook', () => {
+  const parent = makeTempDir();
+  const target = join(parent, 'workspace');
+  const scaffold = runCli([target, '--no-install']);
+  assert.equal(scaffold.status, 0, scaffold.stderr);
+
+  writeFileSync(join(target, 'strategy', 'application-routes.md'), '# Old route rules\n');
+  const result = runCli(['update', target, '--no-install']);
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(readFileSync(join(target, 'strategy', 'application-routes.md'), 'utf8'), /Verify first/);
+  assert.doesNotMatch(readFileSync(join(target, 'strategy', 'application-routes.md'), 'utf8'), /Old route rules/);
+});
+
 test('update dry-run does not overwrite installed version', () => {
   const parent = makeTempDir();
   const target = join(parent, 'workspace');

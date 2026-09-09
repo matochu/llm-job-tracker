@@ -10,6 +10,7 @@ For source values, host patterns, ATS probe providers, and browser-required sour
 - **Browser MCP:** required for sources marked browser-required in `config/source-registry.md`, JavaScript-rendered ATS pages, portfolio boards with filters, and sites that need login/session state. Follow each source's `Required access` policy from `config/source-registry.md`; LinkedIn and Djinni require Playwright MCP with the user's logged-in account/session. Do not use plain web search as a fallback for logged-in or browser-rendered checks.
 - **ATS APIs:** best for discovery when available.
 - **Company careers page:** final source of truth when API/search results disagree.
+- **Application routing:** before applying, open the company's official careers page, find the exact role, and follow its `Apply` link. Prefer a company-hosted form; use an ATS only when the company page links to, embeds, or clearly delegates the application to that ATS. Record the company role page as the target and the final form URL as the `Apply endpoint`.
 
 ## Required Source Pass
 

@@ -26,6 +26,7 @@ Search-specific targets, fit signals, reject rules, priority rules, application 
 - Do not bypass `job-tracker:*` skills by writing their expected artifacts directly.
 - Company research sections in `data/companies/*/prep-notes.md` must be produced through `job-tracker:company`.
 - `### Manual Message Drafts` must be produced through `job-tracker:draft`.
+- `data/companies/*/application-form-*.md` structure must be produced through `job-tracker:company`; its `Value` and `Source` cells must be produced through `job-tracker:draft`. Neither is an application; the file is local preparation for user review.
 - Having research, contact, or draft data already in context is not a valid reason to skip the relevant skill.
 - `job-tracker:run` must call the relevant `job-tracker:*` skill instead of reconstructing that skill's output manually.
 - Never mark outreach, applications, LinkedIn messages, connection requests, or email as sent/submitted unless the user explicitly says they did it outside the tool and asks to update status.
@@ -47,6 +48,7 @@ Search-specific targets, fit signals, reject rules, priority rules, application 
 - `candidate/application-answers.md` — profile-aware reusable answer bank for ATS forms and outreach; read by `apply` and `draft`, appended after confirmed applications.
 - `candidate/evidence/claims.md` — reusable confirmed factual claims for signal-first resume plans.
 - `candidate/evidence/backlog.md` — learning, POC, and proof-of-work backlog for repeated gaps.
+- `strategy/application-routes.md` — shared decision rules for choosing the first application channel and next action.
 - `config/session-reports.md` — Session Report format, paths, and lifecycle.
 - `strategy/search-profiles/*.md` — named profiles with fit/reject/priority rules.
 
@@ -58,8 +60,8 @@ Search-specific targets, fit signals, reject rules, priority rules, application 
 - `job-tracker:health` — check tracker/profile/company/CV/PDF consistency, seed missing protected-zone files, and apply pending in-file migrations from `migrations/<version>.md` with confirmation.
 - `job-tracker:run` — orchestrate the full search/prep/draft/CV/fit/stories/PDF path with frequent tracker updates and final summary; owns its own intake/prep/final reviewer gates.
 - `job-tracker:verify` — liveness re-check of tracked roles at source; classifies active, closed, or unclear and narrows tracker updates.
-- `job-tracker:company` — research one company, roles, ATS, contacts, tech stack, prep notes.
-- `job-tracker:draft` — prepare recruiter/engineering/referral manual message drafts and save them in prep notes.
+- `job-tracker:company` — research one company, roles, ATS, contacts, tech stack, prep notes, and the per-vacancy application form structure.
+- `job-tracker:draft` — prepare recruiter/engineering/referral manual message drafts in prep notes, and prepare application form answers in the per-vacancy application form file.
 - `job-tracker:status` — home base: pipeline state, top priorities, and what to do next.
 - `job-tracker:profile` — show, switch, validate, add, or remove profile configuration.
 - `job-tracker:tailor` — create or update company-specific Markdown CV.

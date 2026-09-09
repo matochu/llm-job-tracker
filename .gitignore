@@ -3,6 +3,8 @@
 # Codex/Claude project directories  
 .codex/
 .claude/
+.claude-plugin/
+
 # Agent instructions
 CLAUDE.md
 AGENTS.md
@@ -34,3 +36,4 @@ release-notes.md
 data/network/*
 !data/network/.gitkeep
 !data/network/README.md
+
