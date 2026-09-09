@@ -21,7 +21,8 @@ path registry; skills embed literal paths but must match the values listed here.
 - **Company prep notes:** `data/companies/[slug]/prep-notes.md`
 - **Company CV:** `data/companies/[slug]/resume.md`
 - **Company match review:** `data/companies/[slug]/match.md`
-- **Vacancy application form:** `data/companies/[slug]/application-form-[role-slug].md` — one file per vacancy, not per company. `[role-slug]` is the role title lowercased and hyphenated, e.g. `application-form-senior-frontend-engineer.md`. Structure is scouted by `job-tracker:company`, values are prepared by `job-tracker:draft`, and `job-tracker:apply` reads it instead of re-scanning the live form.
+- **Application form:** `data/companies/[slug]/application-form.md`. Structure is scouted by `job-tracker:company`, values are prepared by `job-tracker:draft`, and `job-tracker:apply` reads it instead of re-scanning the live form.
+- **Application form (multi-role):** `data/companies/[slug]/application-form-[role-slug].md`. Use the role suffix only when the company actually needs a **second** form file, the same way CV variants work below. How many roles the company has in the tracker is irrelevant — one form file means one plain `application-form.md`. `[role-slug]` is the role title lowercased and hyphenated, with punctuation and location suffixes dropped, e.g. `application-form-design-system-engineer.md`. When the second form is scouted, rename the existing bare `application-form.md` to its own role suffix at that moment and update every reference to it.
 - **Base CV:** `candidate/cv/cv-base.md`
 - **Story bank:** `candidate/stories.md`
 - **Application answer bank:** `candidate/application-answers.md`

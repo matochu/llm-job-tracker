@@ -40,7 +40,7 @@ Follow `config/profile-resolution.md`.
    - founder / leadership, when appropriate
 8. Use the configured document language and outreach tone.
 9. Add or update the configured manual-message-drafts section in prep notes. Prefer `### Manual Message Drafts` for new files; preserve an existing localized heading if the file already uses one.
-9a. Prepare application form answers for every `data/companies/[slug]/application-form-*.md` file that has unfilled fields. This is the same kind of work as a message draft: text prepared locally for the user to review, never entered into a form and never submitted.
+9a. Prepare application form answers for every `data/companies/[slug]/application-form*.md` file that has unfilled fields. This is the same kind of work as a message draft: text prepared locally for the user to review, never entered into a form and never submitted.
    - Fill `Value` and `Source` for each field, and set `Prepared` in `## Form Snapshot` to the current date.
    - `candidate` — the fact comes from `candidate/candidate.md` (name, contacts, links, location).
    - `answers-bank` — the answer comes from `candidate/application-answers.md`, filtered by the resolved profile (`Profile == resolved` or `all`; a profile-specific row wins). Match on `Field key` where present, on the field label otherwise.
@@ -57,7 +57,7 @@ Follow `config/profile-resolution.md`.
 
 ## Enforcement
 
-This skill is the required path for producing or updating `### Manual Message Drafts`, and for filling `Value` / `Source` in `data/companies/[slug]/application-form-*.md`.
+This skill is the required path for producing or updating `### Manual Message Drafts`, and for filling `Value` / `Source` in `data/companies/[slug]/application-form*.md`.
 
 Do not bypass `job-tracker:draft` by writing manual message drafts directly from `job-tracker:company`, `job-tracker:run`, or general context. Having contacts or draft text already in context is not a valid reason to skip this skill.
 

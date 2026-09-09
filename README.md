@@ -2,7 +2,7 @@
 
 A local-first job-search workspace for LLM agents. Everything is Markdown, everything stays on your machine.
 
-The npm package scaffolds the workspace and installs Claude and Codex integrations. Your agent then runs the workflows: find jobs, research companies, tailor CVs, draft outreach, review fit, prepare interview stories, fill application forms, and export PDFs.
+The npm package scaffolds the workspace and installs Claude and Codex integrations. Your agent then runs the workflows: find jobs, research companies, choose an application route, tailor CVs, draft outreach, review fit, prepare interview stories, fill application forms, and export PDFs.
 
 ## Contents
 
@@ -57,6 +57,8 @@ Then invoke the skill in your LLM chat (Claude Code, Codex, etc.), not this term
 The CLI updates managed files (`skills/`, `scripts/`, `templates/`, `migrations/`, shared `config/` files). It never overwrites your data: `candidate/`, `data/`, `strategy/search-profiles/`, and personal `config/` files are protected. After the CLI update, invoke `/job-tracker:health` in your LLM chat. It seeds missing protected-zone files and applies pending in-file migrations (new sections added to existing files) with your confirmation.
 
 The CLI defaults to the current directory. Without an explicit command, it initializes empty/non-workspace targets and updates existing job-tracker workspaces.
+
+For each target vacancy, the agent keeps one short `Application Plan` in company prep notes. It records the recommended first route (for example referral, contact, email, direct ATS, clarification, or verification), why it was chosen, the prerequisite, the next action, and the fallback. This is a planning aid: messages remain manual and ATS submission keeps its explicit confirmation gate.
 
 Explicit commands are also available:
 
@@ -235,8 +237,8 @@ PDF export uses `scripts/generate_pdf.py`. The generator looks for `weasyprint` 
 
 1. `job-tracker:run [profile?] [target]` can orchestrate the full path and update `data/tracker.md` after each stage.
 2. `job-tracker:find` searches configured sources, verifies new leads, and adds accepted roles to `Raw Pipeline`. For a single posting URL discovered manually, use `job-tracker:import <url>` as a faster single-URL bridge into `Raw Pipeline`.
-3. `job-tracker:company [Company]` researches a promising company and creates or updates `data/companies/[company]/prep-notes.md`.
-4. `job-tracker:draft [Company]` prepares manual recruiter, engineering, founder, or referral message drafts in prep notes. It never sends them.
+3. `job-tracker:company [Company]` researches a promising company and creates or updates `data/companies/[company]/prep-notes.md`. For each target role with a resolved apply endpoint, it also reads the application form and records its fields in `data/companies/[company]/application-form.md`.
+4. `job-tracker:draft [Company]` prepares manual recruiter, engineering, founder, or referral message drafts in prep notes, and prepares the answers in the application form file. It never sends anything and never touches the live form.
 5. `job-tracker:fit [Company-or-vacancy]` scores vacancy suitability, hard gates, priority, and records Fit in the tracker.
 6. `job-tracker:match propose [Company-or-vacancy]` scores CV Match and proposes safe evidence-first CV improvements.
 7. If a core requirement is missing, `job-tracker:gap plan [Company-or-topic]` creates a factual learning/POC plan, evidence checklist, and interview answer without adding unsupported employment claims.
@@ -308,6 +310,7 @@ Tables without a role or URL column, such as compact submitted/application-statu
 - Do not bypass `job-tracker:*` skills by writing their expected artifacts directly.
 - Company research sections in `data/companies/*/prep-notes.md` must be produced through `job-tracker:company`.
 - `### Manual Message Drafts` must be produced through `job-tracker:draft`.
+- `data/companies/*/application-form*.md` structure must come from `job-tracker:company`, and its values from `job-tracker:draft`.
 - Having research, contact, or draft data already in context is not a valid reason to skip the relevant skill.
 - `job-tracker:run` must call the relevant `job-tracker:*` skill instead of reconstructing that skill's output manually.
 - Never mark outreach, applications, LinkedIn messages, connection requests, or email as sent/submitted unless the user explicitly says they did it outside the tool and asks to update status.
@@ -339,8 +342,8 @@ Use `job-tracker:action` commands to run skills:
 
 | Command                             | Runs                                                                                        |
 | ----------------------------------- | ------------------------------------------------------------------------------------------- |
-| `job-tracker:company Company`       | research one company, ATS, active roles, contacts, tech stack, and prep notes               |
-| `job-tracker:draft Company`         | prepare and save manual recruiter, engineering-manager, founder, or referral message drafts |
+| `job-tracker:company Company`       | research one company, ATS, active roles, contacts, tech stack, prep notes, and per-vacancy application form fields |
+| `job-tracker:draft Company`         | prepare and save manual recruiter, engineering-manager, founder, or referral message drafts, plus application form answers |
 | `job-tracker:tailor Company`       | create or update a company-specific Markdown CV from approved Match proposals               |
 | `job-tracker:fit Company-or-vacancy` | score vacancy suitability and persist Fit/priority in the tracker                    |
 | `job-tracker:match propose Company-or-vacancy` | score CV Match and propose evidence-first CV improvements                  |

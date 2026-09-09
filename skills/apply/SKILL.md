@@ -26,7 +26,7 @@ Before starting, read:
 
 Also get the current date and timezone from the execution environment or system context before recording application, draft-state, or tracker update dates.
 
-If the request names a tracked company, also read the matching tracker row, `data/companies/[slug]/prep-notes.md`, `data/companies/[slug]/application-form-[role-slug].md`, `data/companies/[slug]/resume.md`, and existing PDF outputs when present.
+If the request names a tracked company, also read the matching tracker row, `data/companies/[slug]/prep-notes.md`, `data/companies/[slug]/application-form*.md`, `data/companies/[slug]/resume.md`, and existing PDF outputs when present.
 
 ## Profile Resolution
 
@@ -88,7 +88,7 @@ Do not submit LinkedIn connection requests, LinkedIn messages, emails, or referr
    - LinkedIn Easy Apply
    - other/unknown
 5. Establish the field list. Prefer the prepared document over a fresh scan:
-   - If `data/companies/[slug]/application-form-[role-slug].md` exists for this vacancy, read it and reconcile it against the live form: confirm every recorded field is still present, and capture fields the live form has but the file does not.
+   - If `data/companies/[slug]/application-form.md` (or `application-form-[role-slug].md` when the company has more than one form file) exists for this vacancy, read it and reconcile it against the live form: confirm every recorded field is still present, and capture fields the live form has but the file does not.
    - If the live form no longer matches the file (fields added, removed, or renamed), report the differences and treat the live form as authoritative. Do not silently apply a stale answer to a changed question.
    - If the file has unresolved `## Needs User Input` entries, ask those questions before filling anything.
    - If no such file exists, scan the live form directly and say so in the output; the prepared-document path is preferred but not required.

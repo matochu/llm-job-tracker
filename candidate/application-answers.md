@@ -8,15 +8,19 @@ a profile-specific row overrides an `all` row for the same field.
 
 ## Standard Fields
 
-| Field | Profile | Answer |
-|---|---|---|
-| Work authorization | all | |
-| Salary expectation | all | |
-| Notice period | all | |
-| Relocation | all | |
-| LinkedIn URL | all | |
-| Portfolio / GitHub URL | all | |
-| Referral source default | all | |
+`Field key` is the stable identifier used to map a form field to an answer. Application form
+files match on `Field key` first and on the human-readable `Field` label only as a fallback,
+so ATS wording differences ("Desired salary", "Salary expectations") resolve to one row.
+
+| Field key | Field | Profile | Answer |
+|---|---|---|---|
+| work-authorization | Work authorization | all | |
+| salary-expectation | Salary expectation | all | |
+| notice-period | Notice period | all | |
+| relocation | Relocation | all | |
+| linkedin-url | LinkedIn URL | all | |
+| portfolio-url | Portfolio / GitHub URL | all | |
+| referral-source | Referral source default | all | |
 
 ## Reusable Question Bank
 

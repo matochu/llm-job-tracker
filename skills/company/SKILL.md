@@ -50,8 +50,9 @@ Follow `config/profile-resolution.md`.
    - Read `strategy/application-routes.md` and add or refresh a short `## Application Plan` for each target role.
    - Keep the plan role-specific and include the official role link, route, reason, prerequisite, one next action, fallback, and any premature action to avoid.
    - If Fit or a hard-gate decision is not available yet, use `Route: pending Fit` and make `job-tracker:fit` the next action instead of guessing.
-7a. Scout the application form for each target role whose `Apply endpoint` was resolved, and record its structure in `data/companies/[slug]/application-form-[role-slug].md` using `templates/application-form-template.md`.
-   - One file per vacancy, not per company. Derive `[role-slug]` from the role title (lowercase, hyphenated, e.g. `senior-frontend-engineer`). Two roles at the same company get two files.
+7a. Scout the application form for each target role whose `Apply endpoint` was resolved, and record its structure in `data/companies/[slug]/application-form.md` using `templates/application-form-template.md`.
+   - One file per vacancy, named plainly `application-form.md` while the company has only this one form file. Do not add a role suffix to disambiguate a file from nothing — how many roles the company has in the tracker does not matter.
+   - Only when a **second** form file is actually being scouted for the same company, name each file `application-form-[role-slug].md`, deriving `[role-slug]` from the role title (lowercase, hyphenated, punctuation and location suffixes dropped). At that moment, rename the existing bare `application-form.md` to its own role suffix and update every reference to it.
    - Open the `Apply endpoint` with browser MCP and follow `config/browser-patterns.md`. If the form needs login, open it and wait for the user to authenticate manually; do not create an account.
    - Record every visible field: personal/contact, resume/CV upload, cover letter, work authorization and visa questions, salary expectations, custom screening questions, EEO / voluntary disclosure, and required checkboxes or acknowledgements.
    - Leave `Value` and `Source` empty. This step captures structure only; `job-tracker:draft` prepares the answers.

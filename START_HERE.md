@@ -18,4 +18,4 @@ Then, in your LLM chat (not the terminal), invoke the skill:
 /job-tracker:setup
 ```
 
-Once configured, `/job-tracker:status` is your home base for deciding what to do next. Use `/job-tracker:run` to start an autonomous pass.
+Once configured, `/job-tracker:status` is your home base for deciding what to do next. It shows the saved Application Plan when a role has a route or prerequisite. Use `/job-tracker:run` to start an autonomous pass.
